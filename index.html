@@ -2298,7 +2298,7 @@ function act(a,b,ev){
     case 'tf-pick':if(ui.tform){ui.tform.pick=!ui.tform.pick;render();}break;
     case 'open':ui.detail=d.pid;resetView();render();window.scrollTo(0,0);break;
     case 'back':ui.detail=null;resetView();render();break;
-    case 'toggle-day':ui.open[d.day]=!ui.open[d.day];render();break;
+    case 'toggle-day':{const was=!!ui.open[d.day];ui.open={};if(!was)ui.open[d.day]=true;render();break;}
     case 'toggle-log':ui.showLog=!ui.showLog;render();break;
     case 'puz-key':if(ev&&ev.detail===0)actConfirm();break;
     case 'xp':{ui.xp=ui.xp||{};ui.xp[d.k]=!ui.xp[d.k];render();break;}
