@@ -343,6 +343,8 @@ html,body{overscroll-behavior-x:none;overflow-x:clip}.daylist,.mgrid{touch-actio
 .ds .tm .tag,.ds .tm .tmv{font-size:.84rem!important}.ds .tm .tmv{font-weight:800;vertical-align:middle}
 .dlg input[type=time],.dlg input[type=date],.dedit input[type=time],.dedit input[type=date]{width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block}.dlg .grid2>*,.dedit>*{min-width:0}.dlg input::-webkit-date-and-time-value{text-align:left}
 .drow,.drow *,[data-tip],[data-tip] *,.mc,.mc *,.dk,.chip,.btn,.segbtn,.dsym,.twt td,.twt th{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.adml{display:inline-flex;align-items:center;gap:6px;min-width:0}.adml select{max-width:150px}.lo-s{display:none}
+@media (max-width:520px){.lo-l{display:none}.lo-s{display:inline}.top:has(#who) .brand h1{display:none}.adml .lbl{display:none}.adml select{max-width:130px}}
 .lgbox{max-width:420px;margin:24px auto}.lgbox input,.lgbox select{width:100%;box-sizing:border-box}.whoname{display:inline-flex;align-items:center;gap:6px;min-width:0}.whoname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
 .rbrk{flex-basis:100%;height:0;margin:-4px 0}
 .mbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -622,7 +624,7 @@ const avHTML=()=>'';
 let db=null;
 /* ---------- Eigener Speicher (Supabase) + Anmeldung mit Name und PIN ---------- */
 const SB_URL='https://hncoztybbqctkqhdbkuq.supabase.co',SB_KEY='sb_publishable_jzGfeE_oHbyIeA-F5gDvPQ_xIqJfViK';
-const auth={pid:null,pin:null,names:null,sel:'',err:'',busy:false,must:false,ready:false,offline:false};
+const auth={role:'',admin:false,pid:null,pin:null,names:null,sel:'',err:'',busy:false,must:false,ready:false,offline:false};
 async function rpc(fn,args){
   const r=await fetch(SB_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify(args||{})});
   let j=null;try{j=await r.json();}catch(e){}
@@ -647,24 +649,25 @@ const sbDb={
   collection(n){return {onSnapshot(cb){(SB.subs[n]=SB.subs[n]||[]).push(cb);}};}
 };
 function saveSession(){try{localStorage.setItem('kita-session',JSON.stringify({pid:auth.pid,pin:auth.pin}));}catch(e){}}
-function logout(msg){auth.pid=null;auth.pin=null;auth.must=false;auth.err=msg||'';auth.busy=false;clearInterval(SB.timer);try{localStorage.removeItem('kita-session');}catch(e){}
+function isAdmin(){return auth.pid==='admin';}
+function logout(msg){auth.role='';auth.admin=false;auth.pid=null;auth.pin=null;auth.must=false;auth.err=msg||'';auth.busy=false;clearInterval(SB.timer);try{localStorage.removeItem('kita-session');}catch(e){}
   state.people=[];state.weeks={};['tasks','taskdone','events','signups','eventtpl','tasktpl'].forEach(n=>{state[n]={};});state.loaded={people:false,weeks:false};ui.meId=null;loadNames();render();}
 async function loadNames(){try{auth.names=await rpc('kp_names',{});auth.offline=false;}catch(e){console.error(e);auth.names=null;auth.offline=true;}render();}
-async function enter(){ui.meId=auth.pid;try{localStorage.setItem('kita-me',auth.pid);}catch(e){}state.loaded={people:false,weeks:false};render();await SB.pull();if(auth.offline){state.slow=true;render();}SB.start();}
+async function enter(){if(isAdmin()){let m=null;try{m=localStorage.getItem('kita-admin-as');}catch(e){}ui.meId=m;}else{ui.meId=auth.pid;try{localStorage.setItem('kita-me',auth.pid);}catch(e){}}state.loaded={people:false,weeks:false};render();await SB.pull();if(auth.offline){state.slow=true;render();}SB.start();}
 async function doLogin(){
-  const sel=document.getElementById('lg-who'),pinEl=document.getElementById('lg-pin');const pid=sel?sel.value:'';const pin=pinEl?pinEl.value.trim():'';
+  const sel=document.getElementById('lg-who'),pinEl=document.getElementById('lg-pin');const pid=auth.admin?'admin':(sel?sel.value:'');const pin=pinEl?pinEl.value.trim():'';
   auth.sel=pid;if(!pid){auth.err='Bitte deinen Namen auswählen.';render();return;}if(!pin){auth.err='Bitte deine PIN eingeben.';render();return;}
   auth.busy=true;auth.err='';render();
   try{const r=await rpc('kp_login',{p_pid:pid,p_pin:pin});
     if(!r||!r.ok){auth.err='Die PIN stimmt nicht.';auth.busy=false;if(pinEl)pinEl.value='';render();return;}
-    auth.pid=pid;auth.pin=pin;auth.busy=false;auth.must=!!r.mustChange;
+    auth.pid=pid;auth.pin=pin;auth.role=r.role||'';auth.busy=false;auth.must=!!r.mustChange;
     if(auth.must){render();return;}
     saveSession();await enter();
   }catch(e){auth.busy=false;auth.err=e.code==='KP_LOCKED'?'Zu viele Fehlversuche. Bitte in 5 Minuten noch einmal versuchen.':'Die Anmeldung hat nicht geklappt. Bitte Internet prüfen und noch einmal versuchen.';render();}
 }
 async function doSetPin(){
   const a=document.getElementById('np-1'),b=document.getElementById('np-2');const p1=a?a.value.trim():'',p2=b?b.value.trim():'';
-  if(!/^[0-9]{4,8}$/.test(p1)){auth.err='Die PIN muss aus 4 bis 8 Ziffern bestehen.';render();return;}
+  if(!/^[0-9]{4,8}$/.test(p1)||(isAdmin()&&p1.length<6)){auth.err=isAdmin()?'Die Admin-PIN muss aus 6 bis 8 Ziffern bestehen.':'Die PIN muss aus 4 bis 8 Ziffern bestehen.';render();return;}
   if(p1!==p2){auth.err='Die beiden Eingaben sind nicht gleich.';render();return;}
   auth.busy=true;auth.err='';render();
   try{await rpc('kp_setpin',{p_pid:auth.pid,p_pin:auth.pin,p_new:p1});auth.pin=p1;auth.must=false;auth.busy=false;saveSession();await enter();toast('Deine PIN ist gespeichert.');}
@@ -676,14 +679,16 @@ function loginHTML(){
   const err=auth.err?`<p class="err" role="alert">${esc(auth.err)}</p>`:'';
   if(auth.pid&&auth.must){
     const p=(auth.names||[]).find(x=>x.id===auth.pid);
-    return head+`<section class="card panel stack lgbox"><h2>Hallo ${esc(p?String(p.name).split(' ')[0]:'')}! Wähle deine eigene PIN</h2><p class="muted">4 bis 8 Ziffern. Merke sie dir gut, du brauchst sie bei jeder Anmeldung.</p><label class="f"><span>Neue PIN</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" id="np-1"></label><label class="f"><span>Neue PIN wiederholen</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" id="np-2" data-enter="pin-save"></label>${err}<div class="row"><button class="btn primary" data-act="pin-save"${auth.busy?' disabled':''}>PIN speichern</button><button class="btn" data-act="logout">Abbrechen</button></div></section>`;
+    return head+`<section class="card panel stack lgbox"><h2>Hallo ${esc(isAdmin()?'Admin':(p?String(p.name).split(' ')[0]:''))}! Wähle deine eigene PIN</h2><p class="muted">${isAdmin()?'6':'4'} bis 8 Ziffern. Merke sie dir gut, du brauchst sie bei jeder Anmeldung.</p><label class="f"><span>Neue PIN</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" id="np-1"></label><label class="f"><span>Neue PIN wiederholen</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password" id="np-2" data-enter="pin-save"></label>${err}<div class="row"><button class="btn primary" data-act="pin-save"${auth.busy?' disabled':''}>PIN speichern</button><button class="btn" data-act="logout">Abbrechen</button></div></section>`;
   }
+  const admLink=`<p class="hint" style="text-align:right;margin:0"><button class="linkbtn" data-act="admin-mode">${auth.admin?'Zurück zur normalen Anmeldung':'Admin'}</button></p>`;
+  if(auth.admin)return head+`<section class="card panel stack lgbox"><h2>Admin-Anmeldung</h2><label class="f"><span>Admin-PIN</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" id="lg-pin" data-enter="login"></label>${err}<div class="row"><button class="btn primary" data-act="login"${auth.busy?' disabled':''}>Anmelden</button></div>${admLink}</section>`;
   if(auth.names===null)return head+`<section class="card panel stack lgbox">${auth.offline?'<p class="err">Der Speicher ist gerade nicht erreichbar. Bitte Internet prüfen.</p><div class="row"><button class="btn" data-act="names-retry">Noch einmal versuchen</button></div>':'<p class="muted">Lade …</p>'}</section>`;
-  if(!auth.names.length)return head+`<section class="card panel stack lgbox"><h2>Noch keine Personen vorhanden</h2><p class="muted">Im Speicher sind noch keine Daten. Bitte zuerst die Daten einspielen.</p></section>`;
+  if(!auth.names.length)return head+`<section class="card panel stack lgbox"><h2>Noch keine Personen vorhanden</h2><p class="muted">Im Speicher sind noch keine Daten.</p>${admLink}</section>`;
   const leads=auth.names.filter(p=>p.role==='leitung'),kitas=auth.names.filter(p=>p.role==='kitaleitung'),staff=auth.names.filter(p=>p.role!=='leitung'&&p.role!=='kitaleitung');
   const grp={};staff.forEach(p=>{const g=p.group||'Team';(grp[g]=grp[g]||[]).push(p);});
   const opt=p=>`<option value="${esc(p.id)}"${p.id===auth.sel?' selected':''}>${esc(p.name)}</option>`;
-  return head+`<section class="card panel stack lgbox"><h2>Anmelden</h2><label class="f"><span>Wer bist du?</span><select id="lg-who"><option value="">Bitte wählen …</option>${Object.keys(grp).sort((a,b)=>a.localeCompare(b,'de')).map(g=>`<optgroup label="${esc(g)}">${grp[g].map(opt).join('')}</optgroup>`).join('')}${leads.length?`<optgroup label="Teamleitung">${leads.map(opt).join('')}</optgroup>`:''}${kitas.length?`<optgroup label="Kita-Leitung">${kitas.map(opt).join('')}</optgroup>`:''}</select></label><label class="f"><span>Deine PIN</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" id="lg-pin" data-enter="login"></label>${err}<div class="row"><button class="btn primary" data-act="login"${auth.busy?' disabled':''}>Anmelden</button></div><p class="hint">Beim ersten Mal gilt die Start-PIN, die du von der Teamleitung bekommen hast. Danach wählst du eine eigene.</p></section>`;
+  return head+`<section class="card panel stack lgbox"><h2>Anmelden</h2><label class="f"><span>Wer bist du?</span><select id="lg-who"><option value="">Bitte wählen …</option>${Object.keys(grp).sort((a,b)=>a.localeCompare(b,'de')).map(g=>`<optgroup label="${esc(g)}">${grp[g].map(opt).join('')}</optgroup>`).join('')}${leads.length?`<optgroup label="Teamleitung">${leads.map(opt).join('')}</optgroup>`:''}${kitas.length?`<optgroup label="Kita-Leitung">${kitas.map(opt).join('')}</optgroup>`:''}</select></label><label class="f"><span>Deine PIN</span><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" id="lg-pin" data-enter="login"></label>${err}<div class="row"><button class="btn primary" data-act="login"${auth.busy?' disabled':''}>Anmelden</button></div><p class="hint">Beim ersten Mal gilt die Start-PIN, die du von der Teamleitung bekommen hast. Danach wählst du eine eigene.</p>${admLink}</section>`;
 }
 const state={people:[],weeks:{},tasks:{},taskdone:{},events:{},signups:{},eventtpl:{},tasktpl:{},loaded:{people:false,weeks:false},dbOk:null,canWrite:null,slow:false};
 /* Freigabe-Ablauf: false = ausgeschaltet (Code bleibt erhalten, auf true setzen zum Einschalten) */
@@ -716,6 +721,7 @@ function tplSummary(p){
 }
 function curMe(){
   if(!auth.pid)return null;
+  if(isAdmin()){const l=state.people;if(!l.length)return null;let me=l.find(p=>p.id===ui.meId);if(!me){me=l.find(p=>p.role==='leitung')||l[0];ui.meId=me.id;}return me;}
   return state.people.find(p=>p.id===auth.pid)||null;
 }
 function toast(msg){ui.toast=msg;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{ui.toast='';render();},3600);}
@@ -945,7 +951,9 @@ function topHTML(me){
     const leads=state.people.filter(p=>p.role==='leitung'),kitas=state.people.filter(p=>p.role==='kitaleitung'),staff=state.people.filter(p=>isStaff(p));
     const grp={};staff.forEach(p=>{(grp[grpOf(p)]=grp[grpOf(p)]||[]).push(p);});
     const opt=p=>`<option value="${esc(p.id)}"${p.id===me.id?' selected':''}>${esc(p.name)}</option>`;
-    who=`<span class="who whoname"><b>${esc(String(me.name).split(' ')[0])}</b><button class="btn small ghost" data-act="logout" title="Abmelden" aria-label="Abmelden">Abmelden</button></span>`;
+    if(isAdmin()){const leads=state.people.filter(p=>p.role==='leitung'),kitas=state.people.filter(p=>p.role==='kitaleitung'),staff=state.people.filter(p=>isStaff(p));const grp={};staff.forEach(p=>{(grp[grpOf(p)]=grp[grpOf(p)]||[]).push(p);});const opt=p=>`<option value="${esc(p.id)}"${p.id===me.id?' selected':''}>${esc(p.name)}</option>`;
+      who=`<span class="who whoname"><label class="adml"><span class="lbl">Admin · als</span><select id="who" aria-label="Admin: ansehen als">${leads.length?`<optgroup label="Teamleitung">${leads.map(opt).join('')}</optgroup>`:''}${kitas.length?`<optgroup label="Kita-Leitung">${kitas.map(opt).join('')}</optgroup>`:''}${Object.keys(grp).sort((a,b)=>a.localeCompare(b,'de')).map(g=>`<optgroup label="${esc(g)}">${grp[g].map(opt).join('')}</optgroup>`).join('')}</select></label><button class="btn small ghost" data-act="logout" title="Abmelden" aria-label="Abmelden"><span class="lo-l">Abmelden</span><span class="lo-s" aria-hidden="true">⏻</span></button></span>`;}
+    else who=`<span class="who whoname"><b>${esc(String(me.name).split(' ')[0])}</b><button class="btn small ghost" data-act="logout" title="Abmelden" aria-label="Abmelden"><span class="lo-l">Abmelden</span><span class="lo-s" aria-hidden="true">⏻</span></button></span>`;
   }
   return `<header class="top"><div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="50" height="50"><use href="#a-baer"/></svg></div><div><h1>Kita Planer</h1></div></div>${who}<button class="themebtn" data-act="theme" aria-label="Design wechseln" title="Design wechseln">🎨<span class="tx">${esc(THEMES[curTheme()].l)}</span></button></header>`;
 }
@@ -2111,7 +2119,7 @@ function render(){
 /* ---------- Ereignisse ---------- */
 function act(a,b,ev){
   const d=b.dataset;
-  if(a==='login'){doLogin();return;}if(a==='pin-save'){doSetPin();return;}if(a==='logout'){logout('');return;}if(a==='names-retry'){auth.offline=false;render();loadNames();return;}if(a==='pin-reset'){resetPinFor(d.pid);return;}
+  if(a==='admin-mode'){auth.admin=!auth.admin;auth.err='';render();return;}if(a==='login'){doLogin();return;}if(a==='pin-save'){doSetPin();return;}if(a==='logout'){logout('');return;}if(a==='names-retry'){auth.offline=false;render();loadNames();return;}if(a==='pin-reset'){resetPinFor(d.pid);return;}
   if(['pday','mpday','eday','pret-open','task-new-day','ttpl-new','ttpl-edit','tpl-new','tpl-edit','tpl-use','tpl-go-new','event-new','event-edit','event-edit-go','event-new-day','task-new','task-edit','person-new','person-edit','kperson','rng-open'].indexOf(a)>=0){const r=b.getBoundingClientRect();ui.mdx=Math.round(r.left+r.width/2-window.innerWidth/2);ui.mdy=Math.round(r.top+r.height/2-window.innerHeight/2);}
   switch(a){
     case 'week':ui.monday=iso(addDays(parseISO(ui.monday),7*(+d.d)));resetView();render();{const me=curMe();if(me&&me.role!=='leitung'&&me.role!=='kitaleitung'&&ui.sec==='zeiten')slideIn(+d.d);}break;
@@ -2306,7 +2314,8 @@ appEl.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='who'){
     ui.meId=t.value;ui.kperson=null;ui.detail=null;ui.form=null;ui.status='';ui.group='';ui.toast='';ui.sec='zeiten';ui.lview='freigabe';ui.plan=false;ui.form=null;resetView();
-    try{localStorage.setItem('kita-me',ui.meId);}catch(err){}
+    try{localStorage.setItem(isAdmin()?'kita-admin-as':'kita-me',ui.meId);}catch(err){}
+    {const m7=curMe();state.canWrite=!(m7&&m7.role==='kitaleitung');}
     render();return;
   }
   if(t.id==='group-filter'){ui.group=t.value;render();return;}
@@ -2452,7 +2461,7 @@ async function init(){
   db.collection('people').onSnapshot(snap=>{
     state.people=snap.docs.map(d=>Object.assign({id:d.id},d.data()));sortPeople();
     state.loaded.people=true;state.slow=false;
-    const me=state.people.find(p=>p.id===auth.pid);state.canWrite=!(me&&me.role==='kitaleitung');render();
+    const me=curMe();state.canWrite=!(me&&me.role==='kitaleitung');render();
   });
   ['tasks','taskdone','events','signups','eventtpl','tasktpl'].forEach(n=>{db.collection(n).onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]=d.data();});state[n]=o;render();});});
   db.collection('weeks').onSnapshot(snap=>{
@@ -2462,8 +2471,8 @@ async function init(){
   let sess=null;try{sess=JSON.parse(localStorage.getItem('kita-session')||'null');}catch(e){}
   await loadNames();
   if(sess&&sess.pid&&sess.pin){
-    try{const r=await rpc('kp_login',{p_pid:sess.pid,p_pin:sess.pin});if(r&&r.ok&&!r.mustChange){auth.pid=sess.pid;auth.pin=sess.pin;await enter();return;}}catch(e){console.error(e);}
-    try{localStorage.removeItem('kita-session');}catch(e){}auth.sel=sess.pid;render();
+    try{const r=await rpc('kp_login',{p_pid:sess.pid,p_pin:sess.pin});if(r&&r.ok&&!r.mustChange){auth.pid=sess.pid;auth.pin=sess.pin;auth.role=r.role||'';await enter();return;}}catch(e){console.error(e);}
+    try{localStorage.removeItem('kita-session');}catch(e){}if(sess.pid==='admin')auth.admin=true;else auth.sel=sess.pid;render();
   }
 }
 init();
