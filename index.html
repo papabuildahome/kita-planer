@@ -325,7 +325,7 @@ th.dth.tdy b{color:var(--brand-text)}
 .pick{font:inherit;font-size:1.5rem;line-height:1;border:2px solid var(--line);background:var(--surface);border-radius:14px;min-height:46px;cursor:pointer}
 .pick[aria-pressed=true]{background:var(--butter);border-color:#f0d470;box-shadow:0 0 0 3px #fff3b8}
 .pick:focus-visible{outline:3px solid var(--brand-text);outline-offset:1px}
-.vi{width:20px;height:20px;display:block}.chip>span:first-child:has(.vi){display:inline-block;vertical-align:middle}.chip:has(.vi){display:inline-flex;align-items:center;gap:2px;color:var(--muted)}.chip[aria-pressed=true]:has(.vi){color:#3f2a73}
+.vi{width:20px;height:20px;display:block}.chip>span:first-child:has(.vi){display:inline-block;vertical-align:middle}.chip:has(.vi):not(.fbtn){display:inline-flex;align-items:center;gap:2px;color:var(--muted)}.chip.fbtn{color:var(--muted)}.chip[aria-pressed=true]:has(.vi){color:#3f2a73}
 @media (max-width:520px){.bar{position:static}.top{flex-wrap:nowrap;gap:6px}.brand h1{font-size:1.05rem;white-space:nowrap}.brand .mark svg{width:38px;height:38px}.top .who select{max-width:118px}}
 .pillw{display:inline-flex;align-items:center;gap:8px;flex:none}.reddot{all:unset;box-sizing:content-box;cursor:pointer;width:16px;height:16px;border-radius:50%;background:#e5484d;border:8px solid transparent;background-clip:padding-box;position:relative}.reddot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #e5484d;opacity:.45}.reddot:focus-visible{outline:3px solid var(--brand-text)}
 .chip.swb{color:#3f2a73;background:var(--lilac);border-color:#c8b3f0}
@@ -333,16 +333,33 @@ th.dth.tdy b{color:var(--brand-text)}
 .absbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:var(--r);border:2px dashed var(--line);background:var(--surface);color:var(--ink)}.absbtn:hover{background:var(--surface-2)}.absbtn:focus-visible{outline:3px solid var(--brand-text)}.absbtn b{display:block;font-size:.98rem}.absbtn small{display:block;color:var(--muted);font-weight:600;font-size:.82rem}.absbtn .abi{font-size:1.3rem;white-space:nowrap}.absbtn .abp{margin-left:auto;font-size:1.3rem;font-weight:800;color:var(--brand-text)}
 @media (max-width:900px){.chip.abs2 .tx{display:none}}
 .chip.abs2{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.abp2{color:var(--brand-text);font-weight:800}.hs{display:none}
-@media (max-width:520px){.abp2{display:none}.mbar .chip.abs2{padding:2px 8px}.weeknav .hl{display:none}.weeknav .hs{display:inline}.weeknav .btn.small.ghost{padding-left:8px;padding-right:8px;min-width:0}}
+@media (max-width:520px){.abp2{display:none}.mbar .chip.abs2{padding:2px 8px}.tdb .hl{display:none}.tdb .hs{display:inline}.btn.small.ghost.tdb{padding-left:8px;padding-right:8px;min-width:0}}
+.chip.fbtn[aria-pressed=true]{color:#3f2a73}
 @media (min-width:521px){.weeknav .weeklabel span{white-space:nowrap}}
 .ebar .weeknav{display:contents}.ebar .weeknav .btn{order:1}.ebar .grow,.ebar .reddot{order:2}
 .rngg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.rngg .rng-art{grid-column:1/-1}.rngg .f{min-width:0}.rngg input[type=date],.rngg select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;display:block}.rngg input[type=date]{-webkit-appearance:none;appearance:none}.rngg input[type=date]{text-align:left}.rngg input[type=date]::-webkit-date-and-time-value{text-align:left}
 @media (max-width:520px){.rngg input[type=date]{font-size:.95rem;padding-left:8px;padding-right:8px}}
 @keyframes swl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}@media (prefers-reduced-motion:no-preference){.sw-l{animation:swl .18s ease-out}.sw-r{animation:swr .18s ease-out}}
-html,body{overscroll-behavior-x:none;overflow-x:clip}.daylist,.mgrid{touch-action:pan-y}.peekwrap>.card{will-change:transform}
+html,body{overscroll-behavior-x:none;overflow-x:clip}.daylist,.mgrid,.swz{touch-action:pan-y}.swz{display:grid;gap:10px;align-content:start;min-height:62vh}.peekwrap>.card{will-change:transform}
 .ds .tm .tag,.ds .tm .tmv{font-size:.84rem!important}.ds .tm .tmv{font-weight:800;vertical-align:middle}
 .dlg input[type=time],.dlg input[type=date],.dedit input[type=time],.dedit input[type=date]{width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block}.dlg .grid2>*,.dedit>*{min-width:0}.dlg input::-webkit-date-and-time-value{text-align:left}
 .drow,.drow *,[data-tip],[data-tip] *,.mc,.mc *,.dk,.chip,.btn,.segbtn,.dsym,.twt td,.twt th{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.namerow{display:flex;gap:10px;align-items:flex-end}.namerow .f{flex:1;min-width:0}.icobtn{font:inherit;display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);background:var(--surface);border-radius:14px;height:48px;padding:0 10px;cursor:pointer;flex:none}.icobtn span{font-size:1.5rem;line-height:1}.icobtn small{color:var(--muted);font-size:.8rem}.icobtn[aria-expanded=true]{background:var(--lilac);border-color:#c8b3f0}.pickbox{display:grid;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:14px;max-height:230px;overflow:auto}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g3 .f,.g22 .f{min-width:0}.g3 input,.g3 select,.g22 input,.g22 select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.g3 input[type=time],.g22 input[type=time],.g22 input[type=date]{-webkit-appearance:none;appearance:none}.g22{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:520px){.g3 input[type=time]{padding-left:8px;padding-right:6px}}
+.weeklabel{text-align:center}.lw-m{min-width:9.9em}.lw-ms{min-width:9.9em}.lw-d{min-width:15.5em}.lw-y{min-width:3.2em}
+@media (max-width:520px){.lw-ms{min-width:6.3em}.lw-d{min-width:11.5em}.weeknav .weeklabel{min-width:4em}}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:100%;box-sizing:border-box;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:8px 12px}
+.tbar.fpanel{display:none}.tbar.fpanel.open{display:flex}
+.tlab{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tsep{width:2px;align-self:stretch;min-height:26px;background:var(--line);border-radius:2px}
+.tsel{display:inline-flex;align-items:center;gap:8px;min-width:0}.tsel select{min-height:34px;padding-top:2px;padding-bottom:2px;max-width:170px}
+.tbar .chip{min-height:34px;padding:2px 12px;font-size:.84rem}
+.pgrp{display:inline-flex;align-items:center;gap:8px;min-width:0}.planbar .pal-i{gap:5px}
+.planbar .tplchip{width:38px;height:38px}.planbar .tplchip .ti{font-size:1.2rem}.planbar .tplchip.add{border-style:dashed;color:var(--muted);box-shadow:none;background:transparent}
+.planbar .pal-h{flex-basis:100%;margin:0;text-align:left;font-size:.76rem;color:var(--muted);font-weight:700}
+@media (max-width:520px){.tbar{padding:6px 8px;gap:6px;border-radius:14px}.tx2{display:none}.tbar .tlab{display:none}.planbar .pal-h{display:none}.planbar .pal-h.act{display:block}.planbar .tplchip{width:36px;height:36px}.tbar.fpanel .tsep{display:none}.tbar .chip{padding:2px 7px;min-height:32px}.tbar .chips{gap:4px;flex-wrap:nowrap}.tsel{gap:5px}.tbar.fpanel .tsel~.tsep{display:none}.tsel .tlab{display:inline;text-transform:none;letter-spacing:0;font-size:.74rem}.tsel select{max-width:210px;font-size:.84rem;min-height:32px}}
+td.fdim>*{visibility:hidden}td.fdim{background:transparent!important}.sd.fdim{opacity:.18}.sd.fdim>*{visibility:hidden}
 .adml{display:inline-flex;align-items:center;gap:6px;min-width:0}.adml select{max-width:150px}.lo-s{display:none}
 @media (max-width:520px){.lo-l{display:none}.lo-s{display:inline}.top:has(#who) .brand h1{display:none}.adml .lbl{display:none}.adml select{max-width:130px}}
 .lgbox{max-width:420px;margin:24px auto}.lgbox input,.lgbox select{width:100%;box-sizing:border-box}.whoname{display:inline-flex;align-items:center;gap:6px;min-width:0}.whoname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
@@ -413,9 +430,10 @@ html,body{overscroll-behavior-x:none;overflow-x:clip}.daylist,.mgrid{touch-actio
 .pbtn .chev{font-size:1.4rem;color:var(--muted);font-weight:800}
 .weeklabel .mlg,.weeklabel .msh{margin:0;font:inherit;color:inherit}
 .weeklabel .msh{display:none}
-.fbtn{display:none;position:relative}
+.chip.fbtn{display:inline-flex;align-items:center;position:relative}
 .fdot{position:absolute;top:3px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff8aa8}
-.fpanel{display:contents}
+.fpanel{display:none;width:100%;flex-wrap:wrap;gap:8px;align-items:center}
+.fpanel.open{display:flex}
 @media (max-width:520px){
  .fbtn{display:inline-flex;align-items:center}
  .fpanel{display:none;width:100%;flex-wrap:wrap;gap:8px;align-items:center}
@@ -961,7 +979,7 @@ function topHTML(me){
 function weekNavHTML(clampPrev){
   const m=ui.monday;
   const prevDisabled=clampPrev&&addDays(parseISO(m),-7)<parseISO(clampPrev);
-  return `<div class="weeknav"><div class="seg"><button class="segbtn" data-act="week" data-d="-1" aria-label="Vorherige Woche"${prevDisabled?' disabled':''}>${ICON.left}</button><div class="weeklabel">${kwLabel(m)}<span>${rangeLabel(m)}</span></div><button class="segbtn" data-act="week" data-d="1" aria-label="Nächste Woche">${ICON.right}</button></div>${m!==curMonday()?'<button class="btn small ghost" data-act="week-today" title="Zu dieser Woche"><span class="hl">Heute</span><span class="hs" aria-hidden="true">↩</span></button>':'<button class="btn small ghost" tabindex="-1" aria-hidden="true" disabled style="visibility:hidden"><span class="hl">Heute</span><span class="hs">↩</span></button>'}</div>`;
+  return `<div class="weeknav"><div class="seg"><button class="segbtn" data-act="week" data-d="-1" aria-label="Vorherige Woche"${prevDisabled?' disabled':''}>${ICON.left}</button><div class="weeklabel">${kwLabel(m)}<span>${rangeLabel(m)}</span></div><button class="segbtn" data-act="week" data-d="1" aria-label="Nächste Woche">${ICON.right}</button></div>${todayBtn(m!==curMonday(),'week-today')}</div>`;
 }
 
 function dayHTML(W,x,i,editable,pp){
@@ -1079,11 +1097,11 @@ function cellParts(d){
 function dayCell(d,p,k){
   const c=cellParts(d);const T=c.T;
   const title=T.l+(d.type==='arbeit'?`, ${d.from}–${d.to}, Pause ${d.pause||0} Min.`:'')+(d.note?' · '+d.note:'');
-  return `<td class="dc num${dayDev(d)?' dev':''}" title="${esc(title)}"><button class="cellbtn" data-act="pday" data-pid="${esc(p.id)}" data-day="${k}" data-ds="${iso(addDays(parseISO(ui.monday),DAYS.findIndex(q=>q.k===k)))}" aria-label="${esc(p.name)}, ${esc(title)}"><span class="cell2"><span class="ce">${c.em}</span><span class="ch">${c.hrs}</span></span></button></td>`;
+  return `<td class="dc num${dayDev(d)?' dev':''}${fDim(d)}" title="${esc(title)}"><button class="cellbtn" data-act="pday" data-pid="${esc(p.id)}" data-day="${k}" data-ds="${iso(addDays(parseISO(ui.monday),DAYS.findIndex(q=>q.k===k)))}" aria-label="${esc(p.name)}, ${esc(title)}"><span class="cell2"><span class="ce">${c.em}</span><span class="ch">${c.hrs}</span></span></button></td>`;
 }
 function stripCell(x,d,p,i,m){
   const c=cellParts(d);
-  return `<button class="sd${dayDev(d)?' dev':''}" data-act="pday" data-pid="${esc(p.id)}" data-day="${x.k}" data-ds="${iso(addDays(parseISO(m),i))}" aria-label="${esc(p.name)}, ${x.l} ${addDays(parseISO(m),i).getDate()}., ${esc(c.T.l)}"><small>${x.s} ${addDays(parseISO(m),i).getDate()}.</small><span class="ce">${c.em}</span><b>${c.hrs}</b></button>`;
+  return `<button class="sd${dayDev(d)?' dev':''}${fDim(d)}" data-act="pday" data-pid="${esc(p.id)}" data-day="${x.k}" data-ds="${iso(addDays(parseISO(m),i))}" aria-label="${esc(p.name)}, ${x.l} ${addDays(parseISO(m),i).getDate()}., ${esc(c.T.l)}"><small>${x.s} ${addDays(parseISO(m),i).getDate()}.</small><span class="ce">${c.em}</span><b>${c.hrs}</b></button>`;
 }
 
 function rowActions(p,W){
@@ -1093,8 +1111,11 @@ function rowActions(p,W){
   if(W.status==='freigegeben')return `<button class="btn small" data-act="reopen" data-pid="${pid}"${dis}>Wieder öffnen</button>`;
   return `<button class="btn small ${W.status==='bestaetigt'?'primary':''}" data-act="approve" data-pid="${pid}"${dis} title="${W.status==='bestaetigt'?'Bestätigte Woche freigeben':'Ohne Bestätigung freigeben'}">Freigeben</button><button class="btn small" data-act="pret-open" data-pid="${pid}"${dis} title="Mit Nachricht zurückschicken" aria-label="${esc(p.name)} zurückschicken">↩ Zurück</button>`;
 }
-const fpBtn=(on)=>`<button class="chip fbtn" data-act="fp-toggle" aria-pressed="${ui.fp?'true':'false'}" aria-label="Filter" title="Filter ein- oder ausblenden">🎚️${on?'<span class="fdot"></span>':''}</button>`;
+const todayBtn=(show,act)=>show?`<button class="btn small ghost tdb" data-act="${act}" title="Zurück zu heute" aria-label="Zurück zu heute"><span class="hl">Heute</span><span class="hs" aria-hidden="true">↩</span></button>`:`<button class="btn small ghost tdb" tabindex="-1" aria-hidden="true" disabled style="visibility:hidden"><span class="hl">Heute</span><span class="hs">↩</span></button>`;
+const fpBtn=(on)=>`<button class="chip fbtn" data-act="fp-toggle" aria-pressed="${ui.fp?'true':'false'}" aria-label="Filter" title="Filter ein- oder ausblenden"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${on?'<span class="fdot"></span>':''}</button>`;
 const fpOpen=()=>ui.fp?' open':'';
+function fFilterBar(groups){const T=ui.ftype||'';return `<div class="tbar fpanel${fpOpen()}"><label class="tsel"><span class="tlab">Gruppe</span><select id="group-filter" aria-label="Gruppe"><option value=""${ui.group?'':' selected'}>Alle Gruppen</option>${groups.map(g=>`<option value="${esc(g)}"${ui.group===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label><span class="tsep"></span><span class="tlab">Nur Tage mit</span><div class="chips" role="group" aria-label="Nach Art filtern"><button class="chip" data-act="ftype" data-t="" aria-pressed="${T?'false':'true'}">Alle</button>${TYPES.map(t=>`<button class="chip" data-act="ftype" data-t="${t.k}" aria-pressed="${T===t.k?'true':'false'}" title="${esc(t.l)}" aria-label="${esc(t.l)}"><span>${TYPE_EMOJI[t.k]}</span><span class="tx2"> ${esc(t.l)}</span></button>`).join('')}</div></div>`;}
+const fDim=d=>(ui.ftype&&d&&d.type!==ui.ftype)?' fdim':'';
 const VI={"tag": "<svg class=\"vi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"8\" y=\"9\" width=\"8\" height=\"8\" rx=\"2\" fill=\"currentColor\"/></svg>", "woche": "<svg class=\"vi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"6\" y=\"10.5\" width=\"12\" height=\"4.5\" rx=\"1.5\" fill=\"currentColor\"/></svg>", "monat": "<svg class=\"vi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"8\" cy=\"9.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"9.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"9.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"13\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"13\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"13\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"16.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"16.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16.5\" r=\"1.5\" fill=\"currentColor\"/></svg>", "jahr": "<svg class=\"vi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19h16M5 15l4-4 4 3 6-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "range": "<svg class=\"vi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"5.5\" cy=\"12\" r=\"3\" fill=\"currentColor\"/><circle cx=\"18.5\" cy=\"12\" r=\"3\" fill=\"currentColor\"/><path d=\"M8 12h8\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-dasharray=\"1.5 2.5\" stroke-linecap=\"round\"/></svg>"};
 const swBtn=(act,cur)=>{const o=cur==='woche'?'monat':'woche';const L={woche:'Woche',monat:'Monat'};return `<button class="chip swb" data-act="${act}" data-v="${o}" aria-label="Ansicht: ${L[cur]}. Antippen wechselt zu ${L[o]}." title="Zu ${L[o]} wechseln"><span>${VI[cur]}</span><span class="tx">${L[cur]}</span></button>`;};
 const fToggle=()=>swBtn('fview',ui.fview==='woche'?'woche':'monat');
@@ -1126,11 +1147,11 @@ function approvalMonthHTML(){
       n++;ist+=istOf(d);if(d.type==='urlaub')u++;if(d.type==='krank')k++;if(d.type==='fortbildung')f++;return d;});
     mons.forEach(m=>{const W=wk[m];if(!W)return;weeks++;if(W.status==='freigegeben')done++;if(W.status==='bestaetigt')toA++;});
     return {p:p,cells:cells,wk:wk,ist:r2(ist),u:u,k:k,f:f,n:n,toA:toA,done:done,weeks:weeks};
-  }).filter(r=>r.n>0);
-  let h=`<section class="stack" style="gap:10px"><div class="mbar">${fToggle()}<div class="seg"><button class="segbtn" data-act="month" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel">${MONF[mo]} ${y}</div><button class="segbtn" data-act="month" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${nowM!==ui.month?'<button class="btn small ghost" data-act="month-today">Heute</button>':''}${fpBtn(!!ui.group)}<span class="grow"></span><div class="fpanel${fpOpen()}"><label class="who" style="padding:3px 4px 3px 12px"><span class="lbl">Gruppe</span><select id="group-filter" aria-label="Gruppe"><option value=""${ui.group?'':' selected'}>Alle Gruppen</option>${groups.map(g=>`<option value="${esc(g)}"${ui.group===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label></div></div>`;
+  }).filter(r=>r.n>0&&(!ui.ftype||r.cells.some(d=>d&&d.type===ui.ftype)));
+  let h=`<section class="stack" style="gap:10px"><div class="mbar">${fToggle()}<div class="seg"><button class="segbtn" data-act="month" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel lw-m">${MONF[mo]} ${y}</div><button class="segbtn" data-act="month" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${todayBtn(nowM!==ui.month,'month-today')}<span class="grow"></span>${fpBtn(!!ui.group||!!ui.ftype)}</div>${fFilterBar(groups)}`;
   const bulk=rows.reduce((a,r)=>a+mons.filter(m=>r.wk[m]&&r.wk[m].status==='bestaetigt'&&nDevOf(r.wk[m])===0).length,0);
   if(FREIGABE)h+=`<div class="row"><button class="btn primary" data-act="approve-month-all"${bulk&&state.canWrite!==false?'':' disabled'}>Alle bestätigten Wochen ohne Abweichung freigeben (${bulk})</button></div>`;
-  if(!rows.length)return h+`<div class="card panel"><p>In diesem Monat ist noch niemand in der Erfassung.</p></div></section>`;
+  if(!rows.length)return h+`<div class="card panel"><p>${ui.ftype?`In diesem Monat hat niemand einen Tag mit „${esc(typeInfo(ui.ftype).l)}“.`:'In diesem Monat ist noch niemand in der Erfassung.'}</p></div></section>`;
   const span=m=>days.filter(d=>d.m===m).length;
   h+=`<div class="card tablewrap"><table class="mtx"><thead><tr><th rowspan="2" scope="col">Person</th>${mons.map(m=>`<th colspan="${span(m)}" scope="colgroup" class="kwh"><button class="linkbtn" data-act="fgo" data-monday="${m}" title="Diese Woche öffnen">${kwLabel(m)} ›</button></th>`).join('')}<th rowspan="2" scope="col" class="num">Std.</th><th rowspan="2" scope="col" class="num" title="Urlaubstage">🏖️</th><th rowspan="2" scope="col" class="num" title="Krankheitstage">🤒</th><th rowspan="2" scope="col" class="num" title="Fortbildungstage">📚</th>${FREIGABE?'<th rowspan="2" scope="col" class="num">Wochen</th><th rowspan="2" scope="col"><span style="position:absolute;left:-9999px">Aktion</span></th>':''}</tr><tr>${days.map(d=>`<th scope="col" class="num dth${d.ds===tdy?' tdy':''}"><span>${d.x.s}</span><b>${d.n}.</b></th>`).join('')}</tr></thead><tbody>`;
   rows.forEach(r=>{
@@ -1140,7 +1161,7 @@ function approvalMonthHTML(){
       const dy=days[ix];
       if(!d){h+='<td class="dc num"><span class="muted">–</span></td>';return;}
       const T=typeInfo(d.type);const title=T.l+(d.type==='arbeit'?`, ${fmt(netH(d))} Std.`:'')+(d.note?' · '+d.note:'');
-      h+=`<td class="dc num${dayDev(d)?' dev':''}${dy.ds===tdy?' tdyc':''}" title="${esc(title)}"><button class="cellbtn mcell" data-act="mpday" data-pid="${esc(p.id)}" data-day="${dy.x.k}" data-monday="${dy.m}" data-ds="${dy.ds}" aria-label="${esc(p.name)}, ${dy.x.l} ${dy.n}., ${esc(title)}">${d.type==='arbeit'?'<span class="wdot">●</span>':(TYPE_EMOJI[d.type]||'')}</button></td>`;
+      h+=`<td class="dc num${dayDev(d)?' dev':''}${dy.ds===tdy?' tdyc':''}${fDim(d)}" title="${esc(title)}"><button class="cellbtn mcell" data-act="mpday" data-pid="${esc(p.id)}" data-day="${dy.x.k}" data-monday="${dy.m}" data-ds="${dy.ds}" aria-label="${esc(p.name)}, ${dy.x.l} ${dy.n}., ${esc(title)}">${d.type==='arbeit'?'<span class="wdot">●</span>':(TYPE_EMOJI[d.type]||'')}</button></td>`;
     });
     h+=`<td class="num"><b>${fmt(r.ist)}</b></td><td class="num">${r.u||'·'}</td><td class="num">${r.k||'·'}</td><td class="num">${r.f||'·'}</td>${FREIGABE?`<td class="num"><span class="muted">${r.done}/${r.weeks} frei</span></td><td><div class="rowact">${r.toA?`<button class="btn small primary" data-act="approve-month" data-pid="${esc(p.id)}"${state.canWrite===false?' disabled':''} title="Alle bestätigten Wochen dieses Monats freigeben">Monat freigeben (${r.toA})</button>`:''}</div></td>`:''}</tr>`;
   });
@@ -1155,12 +1176,12 @@ function teamHTML(){
   const started=allStaff.filter(p=>!p.startMonday||p.startMonday<=m);
   const inGroup=started.filter(p=>!ui.group||grpOf(p)===ui.group).map(p=>({p:p,W:effectiveWeek(p,m)}));
   const cnt={offen:0,bestaetigt:0,zurueck:0,freigegeben:0};inGroup.forEach(r=>{cnt[r.W.status]=(cnt[r.W.status]||0)+1;});
-  const rows=inGroup.filter(r=>!ui.status||r.W.status===ui.status);
+  const rows=inGroup.filter(r=>!ui.status||r.W.status===ui.status).filter(r=>!ui.ftype||DAYS.some(x=>r.W.days[x.k]&&r.W.days[x.k].type===ui.ftype));
   const bulk=rows.filter(r=>r.W.status==='bestaetigt'&&nDevOf(r.W)===0).length;
   const past=m<today;
   const chip=(s,l,n)=>`<button class="chip" data-act="status-filter" data-s="${s}" aria-pressed="${ui.status===s?'true':'false'}">${l} ${n}</button>`;
   const gsel=`<label class="who" style="padding:3px 4px 3px 12px"><span class="lbl">Gruppe</span><select id="group-filter" aria-label="Gruppe"><option value=""${ui.group?'':' selected'}>Alle Gruppen</option>${groups.map(g=>`<option value="${esc(g)}"${ui.group===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`;
-  let h=`<section class="stack" style="gap:10px"><div class="mbar">${fToggle()}${weekNavHTML(null)}${fpBtn(!!ui.group)}<span class="grow"></span><div class="fpanel${fpOpen()}">${gsel}</div></div>`;
+  let h=`<section class="stack" style="gap:10px"><div class="mbar">${fToggle()}${weekNavHTML(null)}<span class="grow"></span>${fpBtn(!!ui.group||!!ui.ftype)}</div>${fFilterBar(groups)}`;
   if(FREIGABE)h+=`<div class="toolbar"><div class="chips">${chip('','Alle',inGroup.length)}${chip('offen','Offen',cnt.offen)}${chip('bestaetigt','Bestätigt',cnt.bestaetigt)}${chip('zurueck','Zurück',cnt.zurueck)}${chip('freigegeben','Frei',cnt.freigegeben)}</div></div>`;
   if(FREIGABE&&bulk)h+=`<div class="row"><button class="btn primary" data-act="approve-all"${state.canWrite!==false?'':' disabled'}>✓ Alle ohne Abweichung freigeben (${bulk})</button><span class="hint hide-narrow">Nur bestätigte Wochen ohne Abweichung. Orange = weicht von der Vorlage ab.</span></div>`;
   if(!rows.length){
@@ -1232,7 +1253,7 @@ function peopleHTML(){
     h+=`<div class="person rowbtn"><button class="pbtn" data-act="person-edit" data-pid="${esc(p.id)}" aria-label="${esc(p.name)} bearbeiten"><span class="pname">${esc(p.name)}<small>${isL?(p.role==='kitaleitung'?'Kita-Leitung (nur Auswertung)':'Teamleitung'):`${esc(grpOf(p))} · ${fmt(weekSoll(p))} Std. pro Woche<span class="hide-narrow"> · ${esc(tplSummary(p))}</span>`}</small></span><span class="chev" aria-hidden="true">›</span></button></div>`;
   });
   h+=`</div>`+tplManagerHTML()+ttplManagerHTML()+`</section>`;
-  return h;
+   return h;
 }
 
 function emptyHTML(){
@@ -1351,6 +1372,7 @@ function addTaskFromTpl(tid,dates,opt){
   const t=state.tasktpl[tid];const me=curMe();if(!t||!list.length||!me||me.role!=='leitung'||state.canWrite===false)return;
   const staff=state.people.filter(p=>isStaff(p)).map(p=>p.id);
   if(list.length>1&&!opt){ui.askwho={tid:tid,dates:list.slice().sort(),sel:(t.assignees||[]).filter(id=>staff.indexOf(id)>=0),mode:'alle'};render();return;}
+  if(ui.multi)ui.sel=[];
   const who=(t.assignees||[]).filter(id=>staff.indexOf(id)>=0);
   let skipped=0;
   list.forEach((date,i)=>{
@@ -1396,7 +1418,7 @@ function deleteTask(id){
 function secHead(emoji,cls,title,sub){return `<div class="sechead"><div class="big ${cls||''}" aria-hidden="true">${emoji}</div><div><h2>${esc(title)}</h2><p class="sub">${esc(sub)}</p></div></div>`;}
 function dayNavHTML(){
   const l=dayLabel(ui.day);
-  return `<div class="daynav"><div class="seg"><button class="segbtn" data-act="day" data-d="-1" aria-label="Vorheriger Tag">${ICON.left}</button><div class="weeklabel">${esc(l.rel)}<span>${esc(l.full)}</span></div><button class="segbtn" data-act="day" data-d="1" aria-label="Nächster Tag">${ICON.right}</button></div>${ui.day!==todayISO()?'<button class="btn small ghost" data-act="day-today">Heute</button>':''}</div>`;
+  return `<div class="daynav"><div class="seg"><button class="segbtn" data-act="day" data-d="-1" aria-label="Vorheriger Tag">${ICON.left}</button><div class="weeklabel lw-d">${esc(l.rel)}<span>${esc(l.full)}</span></div><button class="segbtn" data-act="day" data-d="1" aria-label="Nächster Tag">${ICON.right}</button></div>${todayBtn(ui.day!==todayISO(),'day-today')}</div>`;
 }
 function emptyCard(animal,text){return `<div class="card panel" style="display:flex;gap:12px;align-items:center"><span class="an lg" style="--bgc:#f4e6fb" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#a-${animal}"/></svg></span><p style="font-weight:700">${esc(text)}</p></div>`;}
 const myEvents=(me,ds)=>eventList().filter(e=>(!ds||e.date===ds)&&me&&state.signups[e.id+'_'+me.id]).sort((a,b)=>String(a.from||'').localeCompare(String(b.from||''))||String(a.title).localeCompare(String(b.title),'de'));
@@ -1424,9 +1446,9 @@ function taskFormHTML(){
   const tplMode=f.mode==='tpl';const tpls=ttplList();const cur=f.icon||'📋';
   let h=`<div class="card panel stack"><h3>${tplMode?(f.id?'Aufgaben-Vorlage bearbeiten':'Neue Aufgaben-Vorlage'):(f.id?'Aufgabe bearbeiten':'Neue Tagesaufgabe')}</h3>`;
   if(!tplMode&&!f.id&&tpls.length)h+=`<div class="f"><span>Aus Vorlage starten</span><div class="chips" style="margin-top:2px">${tpls.map(t=>`<button type="button" class="chip" data-act="tf-tpl" data-tid="${esc(t.id)}">${esc(taskIcon(t))} ${esc(t.title)}</button>`).join('')}</div></div>`;
-  h+=`<div class="f"><span>Bild aussuchen (gewählt: <b style="font-size:1.3rem">${esc(cur)}</b>)</span><div class="picker">${ICONS.map(g=>g[1].map(i=>`<button type="button" class="pick" data-act="tf-icon" data-i="${i}" aria-pressed="${cur===i?'true':'false'}" aria-label="Bild ${i}">${i}</button>`).join('')).join('')}</div></div>
-    <label class="f"><span>Oder eigenes Bild: ein Emoji hier einfügen</span><input type="text" id="tf-icon" data-tfield="icon" value="${esc(f.icon||'')}" maxlength="8" placeholder="z. B. 🦄" autocomplete="off"></label>
-    <label class="f"><span>Was ist zu tun?</span><input type="text" id="tf-title" data-tfield="title" value="${esc(f.title)}" placeholder="z. B. Bestellung bei Rewe" autocomplete="off"></label>
+  h+=`<div class="namerow"><button type="button" class="icobtn" data-act="tf-pick" aria-expanded="${f.pick?'true':'false'}" aria-label="Bild ändern, gewählt ${esc(cur)}"><span>${esc(cur)}</span><small>${f.pick?'▴':'▾'}</small></button><label class="f"><span>Was ist zu tun?</span><input type="text" id="tf-title" data-tfield="title" value="${esc(f.title)}" placeholder="z. B. Bestellung bei Rewe" autocomplete="off"></label></div>`;
+  if(f.pick)h+=`<div class="pickbox"><div class="picker">${ICONS.map(g=>g[1].map(i=>`<button type="button" class="pick" data-act="tf-icon" data-i="${i}" aria-pressed="${cur===i?'true':'false'}" aria-label="Bild ${i}">${i}</button>`).join('')).join('')}</div><label class="f"><span>Oder eigenes Emoji</span><input type="text" id="tf-icon" data-tfield="icon" value="${esc(f.icon||'')}" maxlength="8" placeholder="z. B. 🦄" autocomplete="off"></label></div>`;
+  h+=`
     ${tplMode?'':`<label class="f"><span>Für welchen Tag?</span><input type="date" id="tf-date" data-tfield="date" value="${esc(f.date)}"></label>`}
     <label class="f"><span>Hinweis (optional)</span><input type="text" id="tf-note" data-tfield="note" value="${esc(f.note||'')}" placeholder="z. B. bis 11 Uhr"></label>
     <div class="f"><span>Für wen?${tplMode?' (leer = alle, die an dem Tag da sind)':''}</span>${pid?`<p class="hint" style="margin:2px 0 4px">Gezeigt werden nur Leute, die an dem Tag Dienst haben (${staff.length} von ${allStaff.length}). <button type="button" class="linkbtn" data-act="tf-showall">${f.showAll?'Nur Anwesende zeigen':'Alle zeigen'}</button></p>`:''}<div class="crew" style="margin-top:2px">${groups.map(g=>`<button type="button" class="chip" data-act="tf-group" data-g="${esc(g)}" aria-pressed="${gAll(g)?'true':'false'}">Ganze Gruppe ${esc(g)}</button>`).join('')}</div><div class="crew" style="margin-top:6px">${staff.map(p=>`<button type="button" class="crewchip" data-act="tf-person" data-pid="${esc(p.id)}" aria-pressed="${f.assignees.indexOf(p.id)>=0?'true':'false'}">${avHTML(p,'sm')}${esc(String(p.name).split(' ')[0])}</button>`).join('')}</div></div>`;
@@ -1482,14 +1504,15 @@ function tasksHTML(me,lead){
   let nav='';
   if(ui.tview==='tag')nav=dayNavHTML();
   else if(ui.tview==='woche')nav=weekNavHTML(null);
-  else{const f=parseISO(ui.tmonth);const nowM=iso(new Date(new Date().getFullYear(),new Date().getMonth(),1,12));nav=`<div class="seg"><button class="segbtn" data-act="tmonth" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel">${MONF[f.getMonth()]} ${f.getFullYear()}</div><button class="segbtn" data-act="tmonth" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${nowM!==ui.tmonth?'<button class="btn small ghost" data-act="tmonth-today">Heute</button>':''}`;}
+  else{const f=parseISO(ui.tmonth);const nowM=iso(new Date(new Date().getFullYear(),new Date().getMonth(),1,12));nav=`<div class="seg"><button class="segbtn" data-act="tmonth" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel lw-m">${MONF[f.getMonth()]} ${f.getFullYear()}</div><button class="segbtn" data-act="tmonth" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${todayBtn(nowM!==ui.tmonth,'tmonth-today')}`;}
   h+=`<div class="mbar">${tToggle()}${nav}${lead?`<span class="grow"></span><button class="btn small primary" data-act="task-new">＋ Neue Aufgabe</button><button class="chip" data-act="toggle-ttpl" aria-label="Vorlagen" aria-pressed="${ui.showTTpl?'true':'false'}"><span>📌</span><span class="tx"> Vorlagen (${ttplList().length})</span></button>`:''}</div>`;
   if(lead){
     const L=ttplList();
     h+=`<div class="pal"><span class="pal-l">Vorlagen</span><div class="pal-i">${L.map(t=>`<button class="tplchip" data-ttid="${esc(t.id)}" title="${esc(t.title)}" aria-label="${esc(t.title)}" aria-pressed="${ui.tpick===t.id?'true':'false'}"><span class="ti">${esc(taskIcon(t))}</span></button>`).join('')}<button class="tplchip add" data-act="ttpl-new" title="Neue Vorlage" aria-label="Neue Vorlage"><span class="ti">＋</span></button></div><span class="pal-h">${ui.tpick&&ui.tview!=='tag'?'Tippe jetzt auf einen Tag.':(ui.tview==='tag'?'Tippen: legt die Aufgabe für diesen Tag an.':'Aufs Datum ziehen oder antippen und dann Tag antippen.')}</span></div>`;
     if(ui.showTTpl)h+=ttplManagerHTML();
   }
-  if(ui.tview!=='tag')return h+((!lead&&ui.tview==='woche')?teamWeekHTML(me):taskGridHTML(me,lead,ui.tview))+'</section>';
+  const SW0=h.length;const swz=x=>lead?x:x.slice(0,SW0)+'<div class="swz">'+x.slice(SW0,x.length-10)+'</div></section>';
+  if(ui.tview!=='tag')return swz(h+((!lead&&ui.tview==='woche')?teamWeekHTML(me):taskGridHTML(me,lead,ui.tview))+'</section>');
   if(lead){
     const day=taskList().filter(x=>x.date===ui.day).sort((a,b)=>String(a.title).localeCompare(String(b.title),'de'));
     h+=day.length?`<div class="tlist">${day.map(taskCardLead).join('')}</div>`:emptyCard('schaf','Für diesen Tag gibt es noch keine Aufgaben.');
@@ -1503,7 +1526,7 @@ function tasksHTML(me,lead){
     if(day.length)h+=`<div class="stack"><p class="hint">${evd.length?'<b>Aufgaben</b> · ':''}${nd} von ${day.length} erledigt${nd===day.length?' – super gemacht!':''}</p><div class="tlist">${day.map(x=>taskCardEduc(x,me)).join('')}</div></div>`;
     else if(!early.length&&!evd.length)h+=emptyCard('hase',ui.day===t0?'Heute hast du nichts von der Leitung. Schönen Tag!':'Für diesen Tag steht nichts an.');
   }
-  return h+'</section>';
+  return swz(h+'</section>');
 }
 
 /* ---------- Ausflüge und Aktivitäten ---------- */
@@ -1540,17 +1563,17 @@ function deleteEvent(id){
 function eventFormHTML(){
   const f=ui.eform;const tplMode=f.mode==='tpl';const groups=[...new Set(state.people.filter(p=>isStaff(p)).map(grpOf))].sort((a,b)=>a.localeCompare(b,'de'));
   const tpls=tplList();
-  let h=`<div class="card panel stack"><h3>${tplMode?(f.id?'Vorlage bearbeiten':'Neue Vorlage'):(f.id?'Aktivität bearbeiten':'Neue Aktivität')}</h3>`;
+  let h=`<div class="card panel stack"><h3>${tplMode?(f.id?'Event-Vorlage bearbeiten':'Neue Event-Vorlage'):(f.id?'Aktivität bearbeiten':'Neue Aktivität')}</h3>`;
   if(!tplMode&&!f.id&&tpls.length)h+=`<div class="f"><span>Aus Vorlage starten</span><div class="chips" style="margin-top:2px">${tpls.map(t=>`<button type="button" class="chip" data-act="ef-tpl" data-tid="${esc(t.id)}">${iconOf(t)} ${esc(t.title)}</button>`).join('')}</div></div>`;
   const cur=f.icon||kindOf(f.kind)[1];
-  h+=`<div class="f"><span>Bild aussuchen (gewählt: <b style="font-size:1.3rem">${esc(cur)}</b>)</span><div class="picker">${ICONS.map(g=>g[1].map(i=>`<button type="button" class="pick" data-act="ef-icon" data-i="${i}" data-k="${g[0]}" aria-pressed="${cur===i?'true':'false'}" aria-label="Bild ${i}">${i}</button>`).join('')).join('')}</div></div>
-    <label class="f"><span>Oder eigenes Bild: ein Emoji hier einfügen</span><input type="text" id="ef-icon" data-efield="icon" value="${esc(f.icon||'')}" maxlength="8" placeholder="z. B. 🦄" autocomplete="off"></label>
-    <label class="f"><span>Name</span><input type="text" id="ef-title" data-efield="title" value="${esc(f.title)}" placeholder="z. B. Schwimmen im Hallenbad" autocomplete="off"></label>
-    <div class="grid2">${tplMode?'':`<label class="f"><span>Datum</span><input type="date" id="ef-date" data-efield="date" value="${esc(f.date)}"></label>`}
+  const nOpt=[0,1,2,3,4,5,6,7,8,9,10];if(nOpt.indexOf(+f.needed||0)<0)nOpt.push(+f.needed);
+  h+=`<div class="namerow"><button type="button" class="icobtn" data-act="ef-pick" aria-expanded="${f.pick?'true':'false'}" aria-label="Bild ändern, gewählt ${esc(cur)}"><span>${esc(cur)}</span><small>${f.pick?'▴':'▾'}</small></button><label class="f"><span>Name</span><input type="text" id="ef-title" data-efield="title" value="${esc(f.title)}" placeholder="z. B. Schwimmen im Hallenbad" autocomplete="off"></label></div>`;
+  if(f.pick)h+=`<div class="pickbox"><div class="picker">${ICONS.map(g=>g[1].map(i=>`<button type="button" class="pick" data-act="ef-icon" data-i="${i}" data-k="${g[0]}" aria-pressed="${cur===i?'true':'false'}" aria-label="Bild ${i}">${i}</button>`).join('')).join('')}</div><label class="f"><span>Oder eigenes Emoji</span><input type="text" id="ef-icon" data-efield="icon" value="${esc(f.icon||'')}" maxlength="8" placeholder="z. B. 🦄" autocomplete="off"></label></div>`;
+  h+=`<div class="${tplMode?'g3':'grid2 g22'}">${tplMode?'':`<label class="f"><span>Datum</span><input type="date" id="ef-date" data-efield="date" value="${esc(f.date)}"></label>`}
     <label class="f"><span>Von</span><input type="time" id="ef-from" data-efield="from" value="${esc(f.from)}"></label>
     <label class="f"><span>Bis</span><input type="time" id="ef-to" data-efield="to" value="${esc(f.to)}"></label>
-    <label class="f"><span>Betreuer/innen nötig</span><input type="number" min="0" id="ef-needed" data-efield="needed" inputmode="numeric" value="${esc(f.needed)}"></label></div>
-    <div class="grid2"><label class="f"><span>Ort</span><input type="text" id="ef-place" data-efield="place" value="${esc(f.place)}" placeholder="z. B. Hallenbad Mitte"></label>
+    <label class="f"><span>Betreuer</span><select id="ef-needed" data-efield="needed">${nOpt.map(n=>`<option value="${n}"${(+f.needed||0)===n?' selected':''}>${n}</option>`).join('')}</select></label></div>
+    <div class="grid2 g22"><label class="f"><span>Ort</span><input type="text" id="ef-place" data-efield="place" value="${esc(f.place)}" placeholder="z. B. Hallenbad Mitte"></label>
     <label class="f"><span>Für wen?</span><select id="ef-group" data-efield="group"><option value=""${f.group?'':' selected'}>Ganze Kita</option>${groups.map(g=>`<option value="${esc(g)}"${f.group===g?' selected':''}>Gruppe ${esc(g)}</option>`).join('')}</select></label></div>
     <label class="f"><span>Hinweis (optional)</span><input type="text" id="ef-note" data-efield="note" value="${esc(f.note||'')}" placeholder="z. B. Schwimmsachen nicht vergessen"></label>`;
   if(!tplMode&&!f.id)h+=`<div><button type="button" class="chip" data-act="ef-savetpl" aria-pressed="${f.saveTpl?'true':'false'}">📌 Zusätzlich als Vorlage merken</button></div>`;
@@ -1593,19 +1616,21 @@ function eventsHTML(me,lead){
 const MONF=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const zToggle=()=>swBtn('zview',ui.zview==='woche'?'woche':'monat');
 function layerBarHTML(){
-  return `<div class="chips" role="group" aria-label="Anzeigen">${[['lz','🕒','Zeiten'],['le','🚌','Ausflüge'],['lt','⭐','Aufgaben']].map(x=>`<button class="chip" data-act="layer-tog" data-k="${x[0]}" aria-pressed="${ui[x[0]]?'true':'false'}" aria-label="${x[2]} anzeigen" title="${x[2]} ein- oder ausblenden">${x[1]}</button>`).join('')}</div>`;
+  return `<span class="tlab">Anzeigen</span><div class="chips" role="group" aria-label="Anzeigen">${[['lz','🕒','Zeiten'],['le','🚌','Ausflüge'],['lt','⭐','Aufgaben']].map(x=>`<button class="chip" data-act="layer-tog" data-k="${x[0]}" aria-pressed="${ui[x[0]]?'true':'false'}" aria-label="${x[2]} anzeigen" title="${x[2]} ein- oder ausblenden"><span>${x[1]}</span><span class="tx2"> ${x[2]}</span></button>`).join('')}</div>`;
 }
 const planBtn=()=>`<button class="chip" data-act="plan-toggle" aria-pressed="${ui.plan?'true':'false'}" aria-label="Planen" title="Vorlagen und Mehrfachwahl ein- oder ausblenden"><span>✏️</span><span class="tx">Planen</span></button>`;
 const layersOff=()=>!(ui.lz&&ui.le&&ui.lt);
 function weekCalHTML(){
   const m=ui.monday;
-  return `<section class="stack" style="gap:10px"><div class="mbar">${zToggle()}${weekNavHTML(null)}${fpBtn(layersOff())}<span class="grow"></span>${planBtn()}${ui.plan?`<button class="chip" data-act="multi-toggle" aria-pressed="${ui.multi?'true':'false'}" aria-label="Mehrere Tage"><span>☑️</span><span class="tx">Mehrere Tage</span></button>`:''}<div class="fpanel${fpOpen()}">${layerBarHTML()}</div></div>${ui.plan?paletteHTML():''}${weekStripHTML(m,null,true)}${selbarHTML(true)}<p class="hint hide-narrow">Tag antippen: Dienst, Ausflüge und Aufgaben des Tages. Mit der Maus ziehen: mehrere Tage markieren.</p></section>`;
+  return `<section class="stack" style="gap:10px"><div class="mbar">${zToggle()}${weekNavHTML(null)}<span class="grow"></span>${fpBtn(layersOff())}${planBtn()}</div><div class="tbar fpanel${fpOpen()}">${layerBarHTML()}</div>${ui.plan?paletteHTML():''}${weekStripHTML(m,null,true)}${selbarHTML(true)}<p class="hint hide-narrow">Tag antippen: Dienst, Ausflüge und Aufgaben des Tages. Mit der Maus ziehen: mehrere Tage markieren.</p></section>`;
 }
 function paletteHTML(){
   const E=tplList(),T=ttplList();
   const pk=ui.pick&&!ui.multi?state.eventtpl[ui.pick]:null,tk=ui.tpick&&!ui.multi?state.tasktpl[ui.tpick]:null;
-  const hint=pk?`<b>${esc(iconOf(pk))} ${esc(pk.title)}</b> gewählt: Tag antippen`:(tk?`<b>${esc(taskIcon(tk))} ${esc(tk.title)}</b> gewählt: Tag antippen`:(ui.multi?'Tage markieren, dann Vorlage antippen oder auf einen markierten Tag ziehen':'Vorlage auf einen Tag ziehen oder antippen · Tag antippen = öffnen'));
-  return `<div class="pal"><span class="pal-l">Vorlagen</span><div class="pal-i">${E.map(t=>`<button class="tplchip" data-tid="${esc(t.id)}" title="Ausflug: ${esc(t.title)}" aria-label="Ausflug ${esc(t.title)}" aria-pressed="${ui.pick===t.id?'true':'false'}"><span class="ti">${esc(iconOf(t))}</span></button>`).join('')}<button class="tplchip add" data-act="tpl-new" title="Neue Ausflugs-Vorlage" aria-label="Neue Ausflugs-Vorlage"><span class="ti">🚌＋</span></button>${T.map(t=>`<button class="tplchip tk" data-ttid="${esc(t.id)}" title="Aufgabe: ${esc(t.title)}" aria-label="Aufgabe ${esc(t.title)}" aria-pressed="${ui.tpick===t.id?'true':'false'}"><span class="ti">${esc(taskIcon(t))}</span></button>`).join('')}<button class="tplchip add" data-act="ttpl-new" title="Neue Aufgaben-Vorlage" aria-label="Neue Aufgaben-Vorlage"><span class="ti">⭐＋</span></button></div><span class="pal-h">${hint}</span></div>`;
+  const hint=pk?`<b>${esc(iconOf(pk))} ${esc(pk.title)}</b> gewählt: Tag antippen`:(tk?`<b>${esc(taskIcon(tk))} ${esc(tk.title)}</b> gewählt: Tag antippen`:(ui.multi?(ui.sel.length?`<b>${ui.sel.length} ${ui.sel.length===1?'Tag':'Tage'} markiert:</b> jetzt eine Vorlage antippen`:'Einen oder mehrere Tage antippen (oder darüberziehen), dann eine Vorlage antippen'):'Vorlage auf einen Tag ziehen oder antippen · Tag antippen = öffnen'));
+  const chipE=t=>`<button class="tplchip" data-tid="${esc(t.id)}" title="Ausflug: ${esc(t.title)}" aria-label="Ausflug ${esc(t.title)}" aria-pressed="${ui.pick===t.id?'true':'false'}"><span class="ti">${esc(iconOf(t))}</span></button>`;
+  const chipT=t=>`<button class="tplchip tk" data-ttid="${esc(t.id)}" title="Aufgabe: ${esc(t.title)}" aria-label="Aufgabe ${esc(t.title)}" aria-pressed="${ui.tpick===t.id?'true':'false'}"><span class="ti">${esc(taskIcon(t))}</span></button>`;
+  return `<div class="tbar planbar"><div class="pgrp"><span class="tlab">Ausflüge</span><div class="pal-i">${E.map(chipE).join('')}<button class="tplchip add" data-act="tpl-new" title="Neue Event-Vorlage" aria-label="Neue Event-Vorlage"><span class="ti">＋</span></button></div></div><span class="tsep"></span><div class="pgrp"><span class="tlab">Aufgaben</span><div class="pal-i">${T.map(chipT).join('')}<button class="tplchip add" data-act="ttpl-new" title="Neue Aufgaben-Vorlage" aria-label="Neue Aufgaben-Vorlage"><span class="ti">＋</span></button></div></div><p class="pal-h${(pk||tk||ui.multi)?' act':''}">${hint}</p></div>`;
 }
 function selTasksHTML(tks){
   const L=tks.filter(t=>ui.sel.indexOf(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)||String(a.title).localeCompare(String(b.title),'de'));
@@ -1614,15 +1639,16 @@ function selTasksHTML(tks){
   return `<div class="f"><span>Schon eingetragene Aufgaben (${L.length}): Wer macht sie? Antippen = wechseln</span><div class="stack" style="gap:6px;margin-top:4px;max-height:34vh;overflow:auto">${L.map(t=>`<div class="card" style="padding:8px 10px"><b>${esc(dShort(parseISO(t.date)))} · ${esc(taskIcon(t))} ${esc(t.title)}</b><div class="chips" style="margin-top:4px">${staff.map(p=>{const on=(t.assignees||[]).indexOf(p.id)>=0;return `<button class="chip" data-act="toggle-assign" data-tid="${esc(t.id)}" data-pid="${esc(p.id)}" aria-pressed="${on?'true':'false'}">${esc(String(p.name).split(' ')[0])}${on?' ✓':''}</button>`;}).join('')}</div></div>`).join('')}</div></div>`;
 }
 function selbarHTML(lead){
-  if(!(lead&&ui.multi))return '';
+  if(!(lead&&ui.multi&&ui.sel.length))return '';
   const evs=eventList(),tks=taskList();let h='';
     const L=tplList();const TL=ttplList();const n=ui.sel.length;const wipeN=evs.filter(e=>ui.sel.indexOf(e.date)>=0).length+tks.filter(t=>ui.sel.indexOf(t.date)>=0).length;
-    h+=`<div class="bar selbar"><div class="barrow"><b>${n?`${n} ${n===1?'Tag':'Tage'} ausgewählt`:'Tippe die Tage an, die du füllen willst'}</b><span class="row"><button class="btn small" data-act="sel-clear"${n?'':' disabled'}>Auswahl aufheben</button><button class="btn small primary" data-act="sel-done">Fertig</button></span></div>${selTasksHTML(tks)}${wipeN?`<div class="row"><button class="btn small danger" data-act="sel-wipe">🗑️ Alles an diesen Tagen entfernen (${wipeN})</button></div>`:''}${n?`<div class="f"><span>Auf alle ${n} Tage legen</span><div class="chips" style="margin-top:2px">${L.map(t=>`<button class="chip" data-act="sel-add" data-tid="${esc(t.id)}">${esc(iconOf(t))} ${esc(t.title)}</button>`).join('')}${TL.map(t=>`<button class="chip" data-act="sel-add-t" data-tid="${esc(t.id)}">${esc(taskIcon(t))} ${esc(t.title)}</button>`).join('')}</div></div><p class="hint">Oder ziehe eine Vorlage von oben auf einen der markierten Tage.</p>`:''}</div>`;
+    h+=`<div class="bar selbar"><div class="barrow"><b>${n?`${n} ${n===1?'Tag':'Tage'} ausgewählt`:'Tippe die Tage an, die du füllen willst'}</b><span class="row"><button class="btn small" data-act="sel-clear">Auswahl aufheben</button></span></div>${selTasksHTML(tks)}${wipeN?`<div class="row"><button class="btn small danger" data-act="sel-wipe">🗑️ Alles an diesen Tagen entfernen (${wipeN})</button></div>`:''}${n?`<div class="f"><span>Auf alle ${n} Tage legen</span><div class="chips" style="margin-top:2px">${L.map(t=>`<button class="chip" data-act="sel-add" data-tid="${esc(t.id)}">${esc(iconOf(t))} ${esc(t.title)}</button>`).join('')}${TL.map(t=>`<button class="chip" data-act="sel-add-t" data-tid="${esc(t.id)}">${esc(taskIcon(t))} ${esc(t.title)}</button>`).join('')}</div></div><p class="hint">Oder ziehe eine Vorlage von oben auf einen der markierten Tage.</p>`:''}</div>`;
   return h;
 }
 function monthHTML(me,lead){
   const first=parseISO(ui.month),y=first.getFullYear(),mo=first.getMonth();
   const staff=state.people.filter(p=>isStaff(p));
+  if(lead)ui.mperson=null;
   const p=lead?staff.find(x=>x.id===ui.mperson):me;
   const last=new Date(y,mo+1,0,12);const t0=todayISO();
   const weeks={};const cells=[];const tot={soll:0,ist:0};
@@ -1637,10 +1663,10 @@ function monthHTML(me,lead){
   const joined=e=>p&&!!state.signups[e.id+'_'+p.id];
   const nowM=iso(new Date(new Date().getFullYear(),new Date().getMonth(),1,12));
   let h=`<section class="stack" style="gap:10px">`;
-  h+=`<div class="mbar">${zToggle()}<div class="seg"><button class="segbtn" data-act="month" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel"><span class="mlg">${MONF[mo]}</span><span class="msh">${MONF[mo].slice(0,3)}.</span> ${y}</div><button class="segbtn" data-act="month" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${nowM!==ui.month?'<button class="btn small ghost" data-act="month-today">Heute</button>':(lead?'':'<button class="btn small ghost" tabindex="-1" aria-hidden="true" disabled style="visibility:hidden">Heute</button>')}${lead?fpBtn(layersOff()||!!ui.mperson):''}<span class="grow"></span>`;
-  if(lead)h+=planBtn()+(ui.plan?`<button class="chip" data-act="multi-toggle" aria-pressed="${ui.multi?'true':'false'}" aria-label="Mehrere Tage"><span>☑️</span><span class="tx">Mehrere Tage</span></button>`:'');
-  if(lead)h+=`<div class="fpanel${fpOpen()}">${layerBarHTML()}<label class="who" style="padding:3px 4px 3px 12px"><span class="lbl">Zeiten von</span><select id="mperson" aria-label="Zeiten anzeigen für"><option value=""${p?'':' selected'}>niemandem</option>${staff.map(x=>`<option value="${esc(x.id)}"${p&&p.id===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>`;
+  h+=`<div class="mbar">${zToggle()}<div class="seg"><button class="segbtn" data-act="month" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel lw-ms"><span class="mlg">${MONF[mo]}</span><span class="msh">${MONF[mo].slice(0,3)}.</span> ${y}</div><button class="segbtn" data-act="month" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${todayBtn(nowM!==ui.month,'month-today')}<span class="grow"></span>${lead?fpBtn(layersOff()||!!ui.mperson):''}`;
+  if(lead)h+=planBtn();
   h+='</div>';
+  if(lead)h+=`<div class="tbar fpanel${fpOpen()}">${layerBarHTML()}</div>`;
   if(lead){
     if(ui.plan)h+=paletteHTML();
   }
@@ -1837,6 +1863,7 @@ function addEventFromTpl(tid,dates,opt){
     if(db)enqueue('events/'+id,()=>db.doc('events/'+id).set(doc));
     ((opt&&opt.who)||[]).forEach(pid=>{const key=id+'_'+pid;const su={eventId:id,personId:pid,at:new Date().toISOString()};state.signups[key]=su;if(db)enqueue('su/'+key,()=>db.doc('signups/'+key).set(su));});
   });
+  if(ui.multi)ui.sel=[];
   if(list.length===1)toast(`${t.title} am ${dayLabel(list[0]).full} eingetragen.`);
   else toast(`${t.title} an ${list.length} Tagen eingetragen.`);
 }
@@ -1888,7 +1915,7 @@ appEl.addEventListener('pointercancel',e=>dndEnd(e,true));
 const tplList=()=>Object.keys(state.eventtpl).map(id=>Object.assign({id:id},state.eventtpl[id])).sort((a,b)=>String(a.title).localeCompare(String(b.title),'de'));
 function tplManagerHTML(){
   const L=tplList();
-  let h=`<div class="card panel stack" style="gap:8px"><div class="row" style="justify-content:space-between"><b>📌 Vorlagen</b><button class="btn small primary" data-act="tpl-new" aria-label="Neue Vorlage">＋<span class="tx"> Neue Vorlage</span></button></div>`;
+  let h=`<div class="card panel stack" style="gap:8px"><div class="row" style="justify-content:space-between"><b>📌 Event-Vorlagen</b><button class="btn small primary" data-act="tpl-new" aria-label="Neue Event-Vorlage">＋<span class="tx"> Neue Event-Vorlage</span></button></div>`;
   if(!L.length)h+='<p class="hint">Noch keine Vorlagen.</p>';
   else h+=`<div class="tiles">${L.map(t=>`<div class="tile"><button class="tbtn" data-act="tpl-edit" data-tid="${esc(t.id)}" aria-label="${esc(t.title)} bearbeiten"><span class="ev-emoji k-${esc(t.kind)}" aria-hidden="true">${esc(iconOf(t))}</span><span class="tl"><b>${esc(t.title)}</b><small>${t.from?esc(t.from)+(t.to?'–'+esc(t.to):'')+' Uhr':'ohne Zeit'}${t.place?' · '+esc(t.place):''} · ${+t.needed||0} Betr.</small></span></button><div class="tact2"><button class="ib" data-act="tpl-use" data-tid="${esc(t.id)}" title="Aktivität daraus anlegen" aria-label="${esc(t.title)}: Aktivität anlegen">➕</button><button class="ib${false?' sure':''}" data-act="tpl-delete" data-tid="${esc(t.id)}" title="Löschen" aria-label="${esc(t.title)}: löschen">${false?'Sicher?':'🗑️'}</button></div></div>`).join('')}</div>`;
   return h+'</div>';
@@ -1994,8 +2021,8 @@ function kitaHTML(me){
   const kT=()=>`<div class="chips" role="group" aria-label="Zeitraum">${[['woche',VI.woche,'Woche'],['monat',VI.monat,'Monat'],['jahr',VI.jahr,'Jahr']].map(x=>`<button class="chip" data-act="kview" data-v="${x[0]}" aria-label="${x[2]}" aria-pressed="${ui.kview===x[0]?'true':'false'}"><span>${x[1]}</span><span class="tx">${x[2]}</span></button>`).join('')}</div>`;
   let nav='';
   if(ui.kview==='woche')nav=weekNavHTML(null);
-  else if(ui.kview==='monat'){const f=parseISO(ui.month);const nowM=iso(new Date(new Date().getFullYear(),new Date().getMonth(),1,12));nav=`<div class="seg"><button class="segbtn" data-act="month" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel">${MONF[f.getMonth()]} ${f.getFullYear()}</div><button class="segbtn" data-act="month" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${nowM!==ui.month?'<button class="btn small ghost" data-act="month-today">Heute</button>':''}`;}
-  else nav=`<div class="seg"><button class="segbtn" data-act="year" data-d="-1" aria-label="Vorheriges Jahr">${ICON.left}</button><div class="weeklabel">${ui.year}</div><button class="segbtn" data-act="year" data-d="1" aria-label="Nächstes Jahr">${ICON.right}</button></div>${ui.year!==new Date().getFullYear()?'<button class="btn small ghost" data-act="year-today">Dieses Jahr</button>':''}`;
+  else if(ui.kview==='monat'){const f=parseISO(ui.month);const nowM=iso(new Date(new Date().getFullYear(),new Date().getMonth(),1,12));nav=`<div class="seg"><button class="segbtn" data-act="month" data-d="-1" aria-label="Vorheriger Monat">${ICON.left}</button><div class="weeklabel lw-m">${MONF[f.getMonth()]} ${f.getFullYear()}</div><button class="segbtn" data-act="month" data-d="1" aria-label="Nächster Monat">${ICON.right}</button></div>${todayBtn(nowM!==ui.month,'month-today')}`;}
+  else nav=`<div class="seg"><button class="segbtn" data-act="year" data-d="-1" aria-label="Vorheriges Jahr">${ICON.left}</button><div class="weeklabel lw-y">${ui.year}</div><button class="segbtn" data-act="year" data-d="1" aria-label="Nächstes Jahr">${ICON.right}</button></div>${todayBtn(ui.year!==new Date().getFullYear(),'year-today')}`;
   let h=`<section class="stack" style="gap:10px"><div class="sechead keep"><div class="big" aria-hidden="true">📊</div><div><h2>Auswertung</h2><p class="sub hide-narrow">Stunden des Teams auf einen Blick.${FREIGABE?' Gezählt werden nur freigegebene Wochen.':(ABSCHICKEN?' Gezählt werden nur abgeschickte Wochen.':'')}</p></div></div>`;
   h+=`<div class="mbar">${kT()}${nav}${fpBtn(!!(ui.group||ui.kflt||ui.kart))}<span class="grow"></span><div class="fpanel${fpOpen()}">${D.groups.length>1?`<label class="who" style="padding:3px 4px 3px 12px"><span class="lbl">Gruppe</span><select id="group-filter" aria-label="Gruppe"><option value=""${ui.group?'':' selected'}>Alle Gruppen</option>${D.groups.map(g=>`<option value="${esc(g)}"${ui.group===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`:''}<label class="who" style="padding:3px 4px 3px 12px"><span class="lbl">Zeigen</span><select id="kflt" aria-label="Wer soll angezeigt werden"><option value=""${ui.kflt?'':' selected'}>Alle</option><option value="plus"${ui.kflt==='plus'?' selected':''}>Nur im Plus</option><option value="minus"${ui.kflt==='minus'?' selected':''}>Nur im Minus</option></select></label>${ui.kflt?`<label class="who" style="padding:3px 4px 3px 12px"><span class="lbl">ab</span><select id="kthr" aria-label="Ab wie vielen Stunden">${[[0,'beliebig'],[5,'5 Std.'],[10,'10 Std.'],[20,'20 Std.']].map(x=>`<option value="${x[0]}"${(ui.kthr||0)===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></label>`:''}<button class="chip" data-act="kart" aria-pressed="${ui.kart?'true':'false'}">Krank, Urlaub &amp; Co. zeigen</button></div>${ui.dlOk?'<button class="btn small" data-act="kcsv" aria-label="Als Tabelle speichern" title="Tabelle als Datei speichern (öffnet sich in Excel)"><span>⬇️</span><span class="tx"> Als Excel-Tabelle speichern</span></button>':''}</div>`;
     if(GATE&&T.open)h+=banner('warn',`<b>${T.open}</b> ${T.open===1?'Woche':'Wochen'} noch nicht ${FREIGABE?'freigegeben':'abgeschickt'} (${T.open===1?'fehlt':'fehlen'} hier)`);
@@ -2022,6 +2049,16 @@ function kitaCSV(){
   const csv='﻿'+rows.map(r=>r.map(c=>'"'+(typeof c==='number'?String(c).replace('.',','):String(c)).replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const name='Kita-Auswertung-'+(ui.kview==='jahr'?ui.year:(ui.kview==='monat'?ui.month.slice(0,7):ui.monday))+'.csv';
   return {name:name,csv:csv};
+}
+function umzugSQL(){
+  const q=x=>"'"+String(x).replace(/'/g,"''")+"'";const rows=[];
+  state.people.forEach(p=>{const d=Object.assign({},p);delete d.id;rows.push(`(${q('people')},${q(p.id)},${q(JSON.stringify(d))}::jsonb)`);});
+  ['weeks','tasks','taskdone','events','signups','eventtpl','tasktpl'].forEach(n=>{Object.keys(state[n]||{}).forEach(id=>{rows.push(`(${q(n)},${q(id)},${q(JSON.stringify(state[n][id]))}::jsonb)`);});});
+  return '-- Kita Planer: Daten aus der Testversion (Stand '+new Date().toLocaleString('de-DE')+')\n-- In Supabase im "SQL Editor" einfügen und auf "Run" klicken.\ninsert into public.kp_docs(coll,id,data) values\n'+rows.join(',\n')+'\non conflict (coll,id) do update set data=excluded.data, updated_at=now();\n';
+}
+async function umzugSave(){
+  try{const dl=await claude.use('downloads');if(!dl){toast('Speichern ist hier nicht möglich.');return;}await dl.save({filename:'2-daten.sql',data:umzugSQL()});toast('Datei „2-daten.sql“ gespeichert.');}
+  catch(e){if(!e||e.code!=='declined')toast('Speichern hat nicht geklappt.');}
 }
 async function kitaSave(){
   const f=kitaCSV();
@@ -2059,27 +2096,25 @@ document.addEventListener('touchstart',e=>{
 document.addEventListener('click',e=>{if(sup){e.stopPropagation();e.preventDefault();sup=false;}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.mc[data-date]'))e.preventDefault();});
 })();
-/* Wischen: Woche oder Monat wechseln (Erzieher, Zeiten) */
-const SWSEL='.daylist,.mgrid';
-function slideIn(dir){const el=document.querySelector(SWSEL);if(!el)return;const c=el.closest('.card')||el;c.style.transition='none';c.style.transform=`translateX(${dir>0?100:-100}%)`;c.style.opacity='0.2';void c.offsetWidth;c.style.transition='transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s';c.style.transform='';c.style.opacity='';setTimeout(()=>{c.style.transition='';},300);}
+/* Wischen: überall, wo es Vor/Zurück gibt (Tag, Woche, Monat, Jahr) */
+function swNav(){const L=[...document.querySelectorAll('.segbtn[data-d="1"]')].filter(b=>!b.closest('.layer')&&b.offsetParent!==null);if(!L.length)return null;const nx=L[0];const seg=nx.closest('.seg');const pv=seg&&seg.querySelector('.segbtn[data-d="-1"]');if(!pv)return null;let bar=seg.closest('.mbar,.daynav')||seg;if(bar.parentElement&&bar.parentElement.classList.contains('mbar'))bar=bar.parentElement;return {prev:pv,next:nx,bar:bar};}
+function swZone(){const n=swNav();if(!n)return [];const out=[];for(let e=n.bar.nextElementSibling;e;e=e.nextElementSibling){if(!e.classList.contains('dock')&&!e.classList.contains('layer')&&!e.classList.contains('toast')&&!e.classList.contains('tbar'))out.push(e);}return out;}
+function slideIn(dir){const Z=swZone();if(!Z.length)return;Z.forEach(c=>{c.style.transition='none';c.style.transform=`translateX(${dir>0?100:-100}%)`;c.style.opacity='0.2';});void Z[0].offsetWidth;Z.forEach(c=>{c.style.transition='transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s';c.style.transform='';c.style.opacity='';});setTimeout(()=>{Z.forEach(c=>{c.style.transition='';});},300);Z.forEach(c=>{[c,...c.querySelectorAll('.tablewrap')].forEach(n=>{if(n.scrollWidth>n.clientWidth+4)n.scrollLeft=dir>0?0:n.scrollWidth;});});}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.segbtn[data-d]');if(!b||b.disabled||b.closest('.layer'))return;const d=+b.dataset.d;if(d===1||d===-1)slideIn(d);});
 (function(){
-  let sx=0,sy=0,ok=false,horiz=false,card=null,busy=false;
-  const elig=()=>{const me=curMe();return !!me&&me.role!=='leitung'&&me.role!=='kitaleitung'&&ui.sec==='zeiten'&&!document.querySelector('.layer');};
-  document.addEventListener('touchstart',e=>{ok=false;horiz=false;card=null;if(busy||e.touches.length!==1||!elig())return;const t=e.target;if(!t.closest)return;const el=t.closest(SWSEL);if(!el||t.closest('input,select,textarea,.puz'))return;card=el.closest('.card')||el;sx=e.touches[0].clientX;sy=e.touches[0].clientY;ok=true;},{passive:true});
-  document.addEventListener('touchmove',e=>{if(!ok||!card)return;const c=e.touches[0];const dx=c.clientX-sx,dy=c.clientY-sy;if(!horiz){if(Math.abs(dx)>12&&Math.abs(dx)>1.5*Math.abs(dy))horiz=true;else if(Math.abs(dy)>14){ok=false;return;}else return;}
-    card.style.transition='none';card.style.transform=`translateX(${dx}px)`;card.style.opacity=String(Math.max(.35,1-Math.abs(dx)/500));},{passive:true});
-  const back=()=>{if(!card)return;card.style.transition='transform .2s,opacity .2s';card.style.transform='';card.style.opacity='';const c=card;setTimeout(()=>{c.style.transition='';},220);};
+  let sx=0,sy=0,ok=false,horiz=false,zone=[],busy=false,supUntil=0;
+  const scrollerX=t=>{for(let n=t;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return n;}}return null;};let scr=null;
+  const setZ=(tr,tf,op)=>zone.forEach(c=>{c.style.transition=tr;c.style.transform=tf;c.style.opacity=op;});
+  document.addEventListener('click',e=>{if(Date.now()<supUntil){e.stopPropagation();e.preventDefault();}},true);
+  document.addEventListener('touchstart',e=>{ok=false;horiz=false;zone=[];if(busy||e.touches.length!==1||!curMe()||ui.multi||document.querySelector('.layer'))return;const t=e.target;if(!t.closest)return;const Z=swZone();const nv=swNav();if(!Z.length||!nv||e.touches[0].clientY<nv.bar.getBoundingClientRect().bottom||t.closest('.dock,.top,.toast,input,select,textarea,.puz,.tplchip,[draggable=true]'))return;scr=scrollerX(t);zone=Z;sx=e.touches[0].clientX;sy=e.touches[0].clientY;ok=true;},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!ok||!zone.length)return;if(ui.multi){ok=false;setZ('', '', '');return;}const c=e.touches[0];const dx=c.clientX-sx,dy=c.clientY-sy;if(!horiz){if(Math.abs(dx)>12&&Math.abs(dx)>1.5*Math.abs(dy)){if(scr){const atEnd=scr.scrollLeft+scr.clientWidth>=scr.scrollWidth-2,atStart=scr.scrollLeft<=1;if((dx<0&&!atEnd)||(dx>0&&!atStart)){ok=false;return;}}horiz=true;}else if(Math.abs(dy)>14){ok=false;return;}else return;}
+    setZ('none',`translateX(${dx}px)`,String(Math.max(.35,1-Math.abs(dx)/500)));},{passive:true});
+  const back=()=>{setZ('transform .2s,opacity .2s','','');const Z=zone;setTimeout(()=>{Z.forEach(c=>{c.style.transition='';});},220);};
   document.addEventListener('touchcancel',()=>{if(ok&&horiz)back();ok=false;},{passive:true});
-  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;if(!horiz)return;const c=e.changedTouches[0];const dx=c.clientX-sx;const dir=dx<0?1:-1;const me=curMe();
-    let allowed=Math.abs(dx)>=60&&!!me;
-    if(allowed&&ui.zview==='woche'&&dir<0&&me.startMonday&&iso(addDays(parseISO(ui.monday),-7))<me.startMonday)allowed=false;
-    if(!allowed){back();return;}
-    busy=true;card.style.transition='transform .14s ease-in,opacity .14s';card.style.transform=`translateX(${dir>0?-110:110}%)`;card.style.opacity='0';
-    setTimeout(()=>{
-      if(ui.zview==='woche'){ui.monday=iso(addDays(parseISO(ui.monday),7*dir));resetView();}
-      else{const f=parseISO(ui.month);ui.month=iso(new Date(f.getFullYear(),f.getMonth()+dir,1,12));ui.mday=null;}
-      render();slideIn(dir);busy=false;
-    },140);
+  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;if(!horiz)return;supUntil=Date.now()+400;const c=e.changedTouches[0];const dx=c.clientX-sx;const dir=dx<0?1:-1;const n=swNav();const btn=n&&(dir>0?n.next:n.prev);
+    if(Math.abs(dx)<60||!btn||btn.disabled||ui.multi){back();return;}
+    busy=true;setZ('transform .14s ease-in,opacity .14s',`translateX(${dir>0?-110:110}%)`,'0');
+    setTimeout(()=>{supUntil=0;const n2=swNav();const b2=n2&&(dir>0?n2.next:n2.prev);if(b2&&!b2.disabled)b2.click();else{zone=swZone();back();}busy=false;},140);
   },{passive:true});
 })();
 /* ---------- Seitenaufbau ---------- */
@@ -2120,9 +2155,10 @@ function render(){
 function act(a,b,ev){
   const d=b.dataset;
   if(a==='admin-mode'){auth.admin=!auth.admin;auth.err='';render();return;}if(a==='login'){doLogin();return;}if(a==='pin-save'){doSetPin();return;}if(a==='logout'){logout('');return;}if(a==='names-retry'){auth.offline=false;render();loadNames();return;}if(a==='pin-reset'){resetPinFor(d.pid);return;}
+  if(a==='umzug'){const m9=curMe();if(m9&&m9.role==='leitung')umzugSave();return;}
   if(['pday','mpday','eday','pret-open','task-new-day','ttpl-new','ttpl-edit','tpl-new','tpl-edit','tpl-use','tpl-go-new','event-new','event-edit','event-edit-go','event-new-day','task-new','task-edit','person-new','person-edit','kperson','rng-open'].indexOf(a)>=0){const r=b.getBoundingClientRect();ui.mdx=Math.round(r.left+r.width/2-window.innerWidth/2);ui.mdy=Math.round(r.top+r.height/2-window.innerHeight/2);}
   switch(a){
-    case 'week':ui.monday=iso(addDays(parseISO(ui.monday),7*(+d.d)));resetView();render();{const me=curMe();if(me&&me.role!=='leitung'&&me.role!=='kitaleitung'&&ui.sec==='zeiten')slideIn(+d.d);}break;
+    case 'week':ui.monday=iso(addDays(parseISO(ui.monday),7*(+d.d)));resetView();render();break;
     case 'week-today':ui.monday=curMonday();resetView();render();break;
     case 'goto-week':ui.monday=d.monday;resetView();render();window.scrollTo(0,0);break;
     case 'sec':ui.toast='';ui.mday=null;ui.sec=(d.sec==='ausfluege'||((curMe()||{}).role==='leitung'&&d.sec==='aufgaben'))?'zeiten':d.sec;if(d.lv){ui.lview=d.lv;if(d.lv==='kalender')ui.zview='monat';}ui.detail=null;ui.form=null;resetView();render();window.scrollTo(0,0);break;
@@ -2144,7 +2180,7 @@ function act(a,b,ev){
     case 'task-new-day':ui.tform=Object.assign(newTaskForm(),{date:d.date});ui.formError='';render();break;
     case 'ttpl-new':ui.tform=Object.assign(newTaskForm(),{mode:'tpl',date:''});ui.formError='';render();break;
     case 'ttpl-edit':{const t=state.tasktpl[d.tid];if(t){ui.tform={mode:'tpl',id:d.tid,title:t.title,icon:t.icon||'',date:'',note:t.note||'',assignees:(t.assignees||[]).slice()};ui.formError='';render();}break;}
-    case 'tf-icon':if(ui.tform){ui.tform.icon=d.i;render();}break;
+    case 'tf-icon':if(ui.tform){ui.tform.icon=d.i;ui.tform.pick=false;render();}break;
     case 'tf-savetpl':if(ui.tform){ui.tform.saveTpl=!ui.tform.saveTpl;render();}break;
     case 'tf-tpl':{const t=state.tasktpl[d.tid];if(t&&ui.tform){Object.assign(ui.tform,{title:t.title,icon:t.icon||'',note:t.note||'',assignees:(t.assignees||[]).slice()});render();}break;}
     case 'task-new':ui.tform=newTaskForm();ui.formError='';ui.confirmDelete=null;render();break;
@@ -2239,9 +2275,9 @@ function act(a,b,ev){
       tids.forEach(id=>{delete state.tasks[id];Object.keys(state.taskdone).filter(k=>state.taskdone[k].taskId===id).forEach(k=>{delete state.taskdone[k];if(db)enqueue('td/'+k,()=>db.doc('taskdone/'+k).delete());});if(db)enqueue('tasks/'+id,()=>db.doc('tasks/'+id).delete());});
       ui.wipe=false;toast(`${ids.length+tids.length} Einträge entfernt.`);break;}
     case 'sel-add-t':ui.wipe=false;addTaskFromTpl(d.tid,ui.sel.slice());break;
-    case 'plan-toggle':ui.plan=!ui.plan;if(!ui.plan){ui.pick=null;ui.tpick=null;ui.multi=false;ui.sel=[];ui.wipe=false;}render();break;
+    case 'plan-toggle':ui.plan=!ui.plan;ui.pick=null;ui.tpick=null;ui.sel=[];ui.wipe=false;ui.mday=null;ui.multi=!!ui.plan;render();break;
     case 'layer-tog':ui[d.k]=!ui[d.k];render();break;
-    case 'sel-done':ui.multi=false;ui.sel=[];render();break;
+    case 'sel-done':ui.multi=!!ui.plan;ui.sel=[];render();break;
     case 'sel-col':{ui.wipe=false;(d.dates||'').split(',').filter(Boolean).forEach(x=>{if(ui.sel.indexOf(x)<0)ui.sel.push(x);});render();break;}
     case 'sel-add':ui.wipe=false;addEventFromTpl(d.tid,ui.sel.slice());break;
     case 'add-tpl-day':addEventFromTpl(d.tid,d.date);break;
@@ -2257,7 +2293,9 @@ function act(a,b,ev){
     case 'ef-tpl':{const t=state.eventtpl[d.tid];if(t&&ui.eform){Object.assign(ui.eform,{title:t.title,kind:t.kind||'sonst',icon:t.icon||'',from:t.from||'',to:t.to||'',place:t.place||'',group:t.group||'',needed:String(t.needed||0),note:t.note||''});render();}break;}
     case 'ef-savetpl':if(ui.eform){ui.eform.saveTpl=!ui.eform.saveTpl;render();}break;
     case 'ef-kind':if(ui.eform){ui.eform.kind=d.k;render();}break;
-    case 'ef-icon':if(ui.eform){ui.eform.icon=d.i;ui.eform.kind=d.k;render();}break;
+    case 'ef-icon':if(ui.eform){ui.eform.icon=d.i;ui.eform.kind=d.k;ui.eform.pick=false;render();}break;
+    case 'ef-pick':if(ui.eform){ui.eform.pick=!ui.eform.pick;render();}break;
+    case 'tf-pick':if(ui.tform){ui.tform.pick=!ui.tform.pick;render();}break;
     case 'open':ui.detail=d.pid;resetView();render();window.scrollTo(0,0);break;
     case 'back':ui.detail=null;resetView();render();break;
     case 'toggle-day':ui.open[d.day]=!ui.open[d.day];render();break;
@@ -2265,6 +2303,7 @@ function act(a,b,ev){
     case 'puz-key':if(ev&&ev.detail===0)actConfirm();break;
     case 'xp':{ui.xp=ui.xp||{};ui.xp[d.k]=!ui.xp[d.k];render();break;}
     case 'fp-toggle':ui.fp=!ui.fp;render();break;
+    case 'ftype':ui.ftype=d.t||'';render();break;
     case 'status-filter':ui.status=ui.status===d.s?'':d.s;render();break;
     case 'withdraw':actWithdraw();break;
     case 'approve':actApprove(d.pid);break;
@@ -2287,7 +2326,7 @@ function act(a,b,ev){
     case 'aw-mode':{const q=ui.askwho;if(q){q.mode=d.m;render();}break;}
     case 'aw-close':ui.askwho=null;render();break;
     case 'aw-bg':if(ev&&ev.target===b){ui.askwho=null;render();}break;
-    case 'aw-ok':{const q=ui.askwho;if(q&&q.kind==='event'){ui.askwho=null;ui.multi=false;ui.sel=[];addEventFromTpl(q.tid,q.dates,{who:q.sel.slice()});break;}if(q&&q.sel.length){ui.askwho=null;ui.multi=false;ui.sel=[];addTaskFromTpl(q.tid,q.dates,{who:q.sel.slice(),mode:q.mode});}break;}
+    case 'aw-ok':{const q=ui.askwho;if(q&&q.kind==='event'){ui.askwho=null;ui.multi=!!ui.plan;ui.sel=[];addEventFromTpl(q.tid,q.dates,{who:q.sel.slice()});break;}if(q&&q.sel.length){ui.askwho=null;ui.multi=!!ui.plan;ui.sel=[];addTaskFromTpl(q.tid,q.dates,{who:q.sel.slice(),mode:q.mode});}break;}
     case 'pret-close':ui.pret=null;ui.formError='';render();break;
     case 'pret-bg':if(ev&&ev.target===b){ui.pret=null;ui.formError='';render();}break;
     case 'reset-day':actResetDay(d.day);break;
