@@ -360,6 +360,12 @@ html,body{overscroll-behavior-x:none;overflow-x:clip}.daylist,.mgrid,.swz{touch-
 .planbar .pal-h{flex-basis:100%;margin:0;text-align:left;font-size:.76rem;color:var(--muted);font-weight:700}
 @media (max-width:520px){.tbar{padding:6px 8px;gap:6px;border-radius:14px}.tx2{display:none}.tbar .tlab{display:none}.planbar .pal-h{display:none}.planbar .pal-h.act{display:block}.planbar .tplchip{width:36px;height:36px}.tbar.fpanel .tsep{display:none}.tbar .chip{padding:2px 7px;min-height:32px}.tbar .chips{gap:4px;flex-wrap:nowrap}.tsel{gap:5px}.tbar.fpanel .tsel~.tsep{display:none}.tsel .tlab{display:inline;text-transform:none;letter-spacing:0;font-size:.74rem}.tsel select{max-width:210px;font-size:.84rem;min-height:32px}}
 td.fdim>*{visibility:hidden}td.fdim{background:transparent!important}.sd.fdim{opacity:.18}.sd.fdim>*{visibility:hidden}
+.preprow{font:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 14px;border-radius:var(--r);border:2px solid var(--line);background:var(--surface);cursor:pointer}
+.preprow:disabled{cursor:default;opacity:.75}.preprow[aria-pressed=true]{border-color:#9ad6b4;background:var(--mint,#e9f7ef)}
+.preprow .pr-ic{font-size:1.4rem;flex:none}.preprow .pr-tx{flex:1;min-width:0}.preprow .pr-tx b{display:block;font-size:.95rem}.preprow .pr-tx small{display:block;color:var(--muted);font-weight:600;font-size:.8rem}
+.preprow .pr-h{font-weight:800;font-size:1.05rem;white-space:nowrap}.preprow .pr-h small{font-weight:700;color:var(--muted);font-size:.8rem}
+.preprow .pr-ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;background:var(--surface)}.preprow[aria-pressed=true] .pr-ck{background:#2f9e62;border-color:#2f9e62}
+.preprow:focus-visible{outline:3px solid var(--brand-text)}
 .adml{display:inline-flex;align-items:center;gap:6px;min-width:0}.adml select{max-width:150px}.lo-s{display:none}
 @media (max-width:520px){.lo-l{display:none}.lo-s{display:inline}.top:has(#who) .brand h1{display:none}.adml .lbl{display:none}.adml select{max-width:130px}}
 .lgbox{max-width:420px;margin:24px auto}.lgbox input,.lgbox select{width:100%;box-sizing:border-box}.whoname{display:inline-flex;align-items:center;gap:6px;min-width:0}.whoname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
@@ -721,7 +727,9 @@ function weekSoll(p){return DAYS.reduce((s,x)=>{const t=tplOf(p,x.k);return s+(t
 function tplDayObj(p,k){const t=tplOf(p,k);return t?{type:'arbeit',from:t.from,to:t.to,pause:t.pause,note:'',soll:netH(t),tpl:[t.from,t.to,t.pause].join('|')}:{type:'frei',from:'',to:'',pause:0,note:'',soll:0,tpl:''};}
 function istOf(d){if(d.type==='arbeit')return netH(d);return typeInfo(d.type).credit?(d.soll||0):0;}
 function dayDev(d){const tpl=d.tpl||'';if(!tpl)return d.type!=='frei';return !(d.type==='arbeit'&&[d.from,d.to,+d.pause||0].join('|')===tpl);}
-function wTotals(W){let soll=0,ist=0;DAYS.forEach(x=>{const d=W.days[x.k];if(!d)return;soll+=d.soll||0;ist+=istOf(d);});return {soll:r2(soll),ist:r2(ist),diff:r2(ist-soll)};}
+const PREP_H=1.5;
+function prepH(W){return 0;}
+function wTotals(W){let soll=0,ist=prepH(W);DAYS.forEach(x=>{const d=W.days[x.k];if(!d)return;soll+=d.soll||0;ist+=istOf(d);});return {soll:r2(soll),ist:r2(ist),diff:r2(ist-soll)};}
 function nDevOf(W){return DAYS.filter(x=>W.days[x.k]&&dayDev(W.days[x.k])).length;}
 function effectiveWeek(p,m){
   const raw=state.weeks[weekId(p.id,m)];
@@ -777,7 +785,7 @@ function logEdit(W,k,f,old,val){
 }
 function commitWeek(pid,m,W,silent){
   const id=weekId(pid,m);
-  const doc={personId:pid,monday:m,status:W.status,days:W.days,log:W.log,returnNote:W.returnNote||'',confirmedAt:W.confirmedAt||null,approvedAt:W.approvedAt||null};
+  const doc={personId:pid,monday:m,status:W.status,days:W.days,log:W.log,returnNote:W.returnNote||'',confirmedAt:W.confirmedAt||null,approvedAt:W.approvedAt||null};if(W.prep)doc.prep=true;
   state.weeks[id]=doc;
   if(!silent)render();
   if(db)enqueue(id,()=>db.doc('weeks/'+id).set(doc));
@@ -1054,6 +1062,7 @@ function planHTML(p,lead){
   if(FREIGABE&&W.status==='zurueck')h+=banner('warn',`<b>Von der Teamleitung zurückgeschickt:</b> ${esc(W.returnNote||'Bitte prüfen.')}${lead?'':' Bitte anpassen und erneut bestätigen.'}`);
   if(FREIGABE&&W.status==='freigegeben')h+=banner('ok',lead?`Freigegeben${W.approvedAt?' ('+esc(fdt(W.approvedAt))+')':''}. Änderungen sind möglich und stehen dann im Verlauf.`:'Freigegeben. Diese Woche ist abgeschlossen. Änderungen macht nur die Teamleitung.');
   h+=`<div class="peekwrap" style="margin-top:40px">${peekHTML(p,26)}<div class="card daylist">${DAYS.map((x,i)=>dayHTML(W,x,i,editable,p)).join('')}</div></div>`;
+  h+=`<button class="preprow" data-act="prep-toggle" aria-pressed="${W.prep?'true':'false'}"${editable&&state.canWrite!==false?'':' disabled'} aria-label="Vorbereitungszeit ${fmt(PREP_H)} Stunden in dieser Woche geleistet"><span class="pr-ic" aria-hidden="true">📝</span><span class="pr-tx"><b>Vorbereitungszeit</b><small>${W.prep?'diese Woche geleistet':'diese Woche noch nicht eingetragen'}</small></span><span class="pr-h">${fmt(PREP_H)} <small>Std.</small></span><span class="pr-ck" aria-hidden="true">${W.prep?'✓':''}</span></button>`;
   if(editable)h+='<p class="hint hide-narrow" style="margin-top:-4px">Tippe auf einen Tag, wenn du etwas ändern willst.</p>';
   else if(!lead)h+='<p class="hint hide-narrow" style="margin-top:-4px">Tippe auf einen Tag, um Aufgaben und Ausflüge zu sehen.</p>';
   h+=`<div class="card statline only-xs"><span>Soll ${fmt(T.soll)}</span><span>Ist ${fmt(T.ist)}</span><span>± <b class="${T.diff<0?'neg':''}">${fmt(T.diff,true)}</b></span><span>Konto <b class="${konto<0?'neg':''}">${fmt(konto,true)}</b></span></div>`;
@@ -1144,7 +1153,7 @@ function approvalMonthHTML(){
     const wk={};mons.forEach(m=>{wk[m]=(p.startMonday&&m<p.startMonday)?null:effectiveWeek(p,m);});
     let ist=0,u=0,k=0,f=0,n=0,toA=0,done=0,weeks=0;
     const cells=days.map(dy=>{const W=wk[dy.m];if(!W)return null;const d=W.days[dy.x.k];if(!d)return null;
-      n++;ist+=istOf(d);if(d.type==='urlaub')u++;if(d.type==='krank')k++;if(d.type==='fortbildung')f++;return d;});
+      n++;ist+=istOf(d)+(dy.x.k==='mo'?prepH(W):0);if(d.type==='urlaub')u++;if(d.type==='krank')k++;if(d.type==='fortbildung')f++;return d;});
     mons.forEach(m=>{const W=wk[m];if(!W)return;weeks++;if(W.status==='freigegeben')done++;if(W.status==='bestaetigt')toA++;});
     return {p:p,cells:cells,wk:wk,ist:r2(ist),u:u,k:k,f:f,n:n,toA:toA,done:done,weeks:weeks};
   }).filter(r=>r.n>0&&(!ui.ftype||r.cells.some(d=>d&&d.type===ui.ftype)));
@@ -1655,7 +1664,7 @@ function monthHTML(me,lead){
   for(let d=mondayOf(first);d<=last||((d.getDay()+6)%7)!==0;d=addDays(d,1)){
     const ds=iso(d),wk=(d.getDay()+6)%7,inM=d.getMonth()===mo;let day=null;
     if(p&&wk<5){const m=iso(mondayOf(d));if(!p.startMonday||m>=p.startMonday){weeks[m]=weeks[m]||effectiveWeek(p,m);day=weeks[m].days[DAYS[wk].k];}}
-    if(day&&inM){tot.soll+=day.soll||0;tot.ist+=istOf(day);}
+    if(day&&inM){tot.soll+=day.soll||0;tot.ist+=istOf(day)+(wk===0?prepH(weeks[iso(mondayOf(d))]):0);}
     cells.push({ds:ds,d:d,wk:wk,inM:inM,day:day});
   }
   const evs=eventList(),tks=taskList();
@@ -1933,7 +1942,7 @@ function periodStats(p,from,to){
     if(!counted(W)){if(!seen['o'+m]){seen['o'+m]=1;open++;}continue;}
     if(!seen['d'+m]){seen['d'+m]=1;done++;}
     const day=W.days[DAYS[wd-1].k];if(!day)continue;
-    soll+=day.soll||0;ist+=istOf(day);
+    soll+=day.soll||0;ist+=istOf(day)+(wd===1?prepH(W):0);
     if(day.type==='krank')krank++;else if(day.type==='urlaub')urlaub++;else if(day.type==='fortbildung')fort++;else if(day.type==='abbau')abbau++;
   }
   const konto=saldoBefore(p,iso(addDays(mondayOf(parseISO(to)),7)));
@@ -2303,6 +2312,7 @@ function act(a,b,ev){
     case 'puz-key':if(ev&&ev.detail===0)actConfirm();break;
     case 'xp':{ui.xp=ui.xp||{};ui.xp[d.k]=!ui.xp[d.k];render();break;}
     case 'fp-toggle':ui.fp=!ui.fp;render();break;
+    case 'prep-toggle':{const et=editTarget();if(!et||state.canWrite===false)break;const W=effectiveWeek(et.p,ui.monday);if(GATE&&!et.lead&&!(W.status==='offen'||W.status==='zurueck'))break;W.prep=!W.prep;pushLog(W,W.prep?`Vorbereitungszeit eingetragen (${fmt(PREP_H)} Std.)`:'Vorbereitungszeit entfernt');commitWeek(et.p.id,ui.monday,W);render();break;}
     case 'ftype':ui.ftype=d.t||'';render();break;
     case 'status-filter':ui.status=ui.status===d.s?'':d.s;render();break;
     case 'withdraw':actWithdraw();break;
